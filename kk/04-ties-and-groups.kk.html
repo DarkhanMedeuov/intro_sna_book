@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="kk" xml:lang="kk"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Өзара байланыстылық, гомофилия, кластерлену: Әлеуметтік желілік талдауға кіріспе</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./05-random-graphs.kk.html" rel="next">
+<link href="./03-centrality.kk.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f2f553a25c8c443dad0d61a5c444ed52.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Нәтиже табылмады",
+    "search-matching-documents-text": "сәйкес құжаттар",
+    "search-copy-link-title": "Іздеу сілтемесін көшіру",
+    "search-hide-matches-text": "Қосымша сәйкестіктерді жасыру",
+    "search-more-match-text": "осы құжатта тағы бір сәйкестік",
+    "search-more-matches-text": "осы құжатта тағы сәйкестіктер",
+    "search-clear-button-title": "Тазарту",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Болдырмау",
+    "search-submit-button-title": "Іздеу",
+    "search-label": "Іздеу"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-ties-and-groups.kk.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Өзара байланыстылық, гомофилия, кластерлену</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Іздеу" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Әлеуметтік желілік талдауға кіріспе</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Іздеу"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Титул парағы</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Алғысөз</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Терминдер сөздігі</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-networks.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Желілер мен графтар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-graph-theory.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Графтар теориясының негізгі ұғымдары</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-centrality.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Орталықтылық</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-ties-and-groups.kk.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Өзара байланыстылық, гомофилия, кластерлену</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-random-graphs.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Кездейсоқ графтар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-ergm.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Кездейсоқ графтардың экспоненциалды модельдері</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-semantic-networks.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Практикум: семантикалық желі</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Әдебиеттер</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+<div class="quarto-sidebar-footer"><div class="sidebar-footer-item">
+<p>Серияның бірінші бөлімі: <a href="https://cssbook.elumiti.kz/" class="sidebar-series-link">«Статистикаға кіріспе және R тілінде бағдарламалау»</a></p>
+<p><a href="https://darkhanmedeuov.github.io/intro_sna_book/" class="sidebar-lang-link">Орыс тіліндегі нұсқасы</a></p>
+</div></div></nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Мазмұны</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-reciprocity" id="toc-sec-reciprocity" class="nav-link active" data-scroll-target="#sec-reciprocity"><span class="header-section-number">4.1</span> Өзара байланыстылық</a></li>
+  <li><a href="#sec-homophily" id="toc-sec-homophily" class="nav-link" data-scroll-target="#sec-homophily"><span class="header-section-number">4.2</span> Гомофилия</a></li>
+  <li><a href="#sec-clustering" id="toc-sec-clustering" class="nav-link" data-scroll-target="#sec-clustering"><span class="header-section-number">4.3</span> Кластерлену</a></li>
+  <li><a href="#sec-communities" id="toc-sec-communities" class="nav-link" data-scroll-target="#sec-communities"><span class="header-section-number">4.4</span> Қауымдастықтар және модулярлық</a></li>
+  <li><a href="#sec-ties-r" id="toc-sec-ties-r" class="nav-link" data-scroll-target="#sec-ties-r"><span class="header-section-number">4.5</span> R тілінде</a></li>
+  <li><a href="#sec-ties-ex" id="toc-sec-ties-ex" class="nav-link" data-scroll-target="#sec-ties-ex"><span class="header-section-number">4.6</span> Сұрақтар мен жаттығулар</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-ties" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Өзара байланыстылық, гомофилия, кластерлену</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="02-graph-theory.kk.html" class="quarto-xref"><span>2</span></a> және <a href="03-centrality.kk.html" class="quarto-xref"><span>3</span></a> тарауларында біз алдымен түйіндерді сипаттап, содан кейін олардың сипаттамаларын жинақтап, бүкіл желінің сипаттамаларын шығардық. Мысалы, орташа дәреже түйіндер дәрежелерінің орташа мәнін есептеу арқылы табылады. Бұл тарауда байланыстарға да осындай тәсілді қолданамыз. Әлеуметтік желілерде қайта-қайта кездесетін үш қасиетті қарастырамыз. Байланыстар көбіне өзара болады. Байланыстар көбіне бір-біріне ұқсас адамдарды біріктіреді. Достардың достарының өздері де жиі дос болып шығады. Тараудың соңында желінің қауымдастықтарға қалай бөлінетінін қарастырамыз.</p>
+<section id="sec-reciprocity" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="sec-reciprocity"><span class="header-section-number">4.1</span> Өзара байланыстылық</h2>
+<p>Өзара байланыстылық ұғымы тек бағытталған желілерге қатысты. Адамдардан достарын атауды сұрағанда, кейбір номинациялар жауапсыз қалады. Бұл қаншалықты жиі болады?</p>
+<p>Түйіндердің кез келген жұбы олардың арасында байланыс бар-жоғына қарамастан <em>диада</em> (dyad) деп аталады. Бағытталған желіде диада үш күйдің бірінде болуы мүмкін. Байланыс мүлде болмаса, диада бос болады. Байланыс тек бір бағытта жүрсе, асимметриялы болады. Ал байланыс екі бағытта да болса, өзара диада деп аталады. Әр типтегі диадаларды санау <em>диадаларды түгендеу</em> (dyad census) деп аталады. Мектеп желісінде 23 өзара диада, 67 асимметриялы диада және 471 бос диада бар.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Анықтама">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Ескертпе</span>Анықтама
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>Өзара байланыстылық коэффициенті</em> (reciprocity) кері бағыттағы байланысы бар байланыстардың үлесі. Егер <span class="math inline">\(M\)</span> өзара диадалар санын, ал <span class="math inline">\(L\)</span> байланыстар санын білдірсе, онда <span class="math display">\[
+r = \frac{2M}{L}.
+\]</span></p>
+</div>
+</div>
+<p>Формула былай оқылады: өзара диадалар саны екі еселеніп, байланыстар санына бөлінеді. Алымда 2 санының болуының себебі әр өзара диада екі байланыстан тұрады. Мысалы, желіде 10 байланыс және 3 өзара диада болса, онда <span class="math inline">\(r = 2 \cdot 3 / 10 = 0{,}6\)</span>: он байланыстың алтауы жауап байланысын алған. Мектеп желісінде <span class="math inline">\(r = 2 \cdot 23 / 113 =
+0{,}407\)</span>: достық номинацияларының 41%-ына дәл сондай жауап берілген. Коэффициенттің басқа нұсқасы да қолданылады: барлық бос емес диадалар ішіндегі өзара диадалардың үлесі, <span class="math inline">\(M / (M + A)\)</span>, мұндағы <span class="math inline">\(A\)</span> асимметриялы диадалар саны. Мектеп желісінде оның мәні 0,256. Екі нұсқаның да мәні 0 мен 1 аралығында жатады. Тек бір тәсілмен есептелген мәндерді ғана өзара салыстыруға болады.</p>
+<p><span class="math inline">\(r = 0\)</span> болса, желіде өзара байланыс мүлде жоқ. Дәйексөз келтіру желілері осындай болады: мақала кейінірек жарияланған мақалаға сілтеме жасай алмайды, сондықтан кері сілтеме болуы екіталай. Ал <span class="math inline">\(r = 1\)</span> болса, желі толық симметриялы деген сөз.</p>
+<p>Коэффициенттің жеке алынған мәні көп нәрсе айтпайды. Оның мағынасы салыстыру арқылы ашылады. Сол мектепте оқушылардан достары және ең жақын достары туралы бөлек сұраған. Достық желісіндегі номинациялардың шамамен 40%-ы, ал ең жақын достар желісіндегілердің шамамен 75%-ы өзара болған. «Ең жақын дос» деген ұғым екіжақты жақындықты білдіреді, сондықтан мұндай қатынас біржақты бола бермейді. «Үй тапсырмасын орындауға саған кім көмектеседі?» және «Кімді танымал деп санайсың?» деген сұрақтарға берілген жауаптар сирек жағдайда ғана өзара болады. Көмектесетін адам пәнді жақсырақ біледі. Ал танымал адамдар аз. Олар өздерін атаған адамдарды сирек атайды. Ал жақтырмау, керісінше, әдетте өзара болады.</p>
+</section>
+<section id="sec-homophily" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-homophily"><span class="header-section-number">4.2</span> Гомофилия</h2>
+<p>Ағылшынның «birds of a feather flock together» деген мақалы «Ұқсас ұқсасын табады» деген ойға жақын. Желілік талдауда адамдардың өзіне ұқсас адамдарға тартылуын <em>гомофилия</em> (homophily) деп атайды. Бұл ұғымның бір ғана ресми анықтамасы жоқ. Әдетте ол мынадай байқалған заңдылықты сипаттайды: сипаттамалары бірдей түйіндер кездейсоқ жағдайда күтілетін деңгейден жиірек байланысады <span class="citation" data-cites="mcpherson2001">(<a href="references.kk.html#ref-mcpherson2001" role="doc-biblioref">McPherson et al. 2001</a>)</span>.</p>
+<p>Мұндай мысалдар көп. АҚШ-та ақ нәсілділер арасындағы нәсіларалық некелердің үлесі шамамен 1%, қара нәсілділер арасында 5%, азиялық текті америкалықтар арасында 14% болған <span class="citation" data-cites="fryer2007">(<a href="references.kk.html#ref-fryer2007" role="doc-biblioref">Fryer 2007</a>)</span>. 1970-жылдары АҚШ-та жүргізілген сауалнамада ерлердің небәрі 10%-ы ең жақын досы ретінде әйелді атаған. Әйелдердің арасында ер адамды атағандар 32% болған <span class="citation" data-cites="verbrugge1977">(<a href="references.kk.html#ref-verbrugge1977" role="doc-biblioref">Verbrugge 1977</a>)</span>. Егер жыныс дос таңдауға ықпал етпесе, екі үлес те шамамен жартыға жуық болар еді.</p>
+<section id="араластыру-матрицасы" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="араластыру-матрицасы"><span class="header-section-number">4.2.1</span> Араластыру матрицасы</h3>
+<p>Мектеп желісінде жынысқа байланысты гомофилия бірден көзге түседі (сур. <a href="02-graph-theory.kk.html#fig-school-degree" class="quarto-xref"><span>2.1</span></a>). Оны <em>араластыру матрицасы</em> (mixing matrix) арқылы бағалауға болады. Матрицаның жолдары досты атаған адамның санатына, ал бағандары аталған адамның санатына сәйкес келеді (<a href="#tbl-mixing" class="quarto-xref">кесте&nbsp;<span>4.1</span></a>).</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-mixing" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mixing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Кесте&nbsp;4.1: Мектеп желісіндегі жыныс бойынша араласу матрицасы: номинациялар саны
+</figcaption>
+<div aria-describedby="tbl-mixing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">қыздарға</th>
+<th style="text-align: right;">ұлдарға</th>
+<th style="text-align: right;">барлығы</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">қыздар</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">88</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ұлдар</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">25</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Қыздар 88 номинация жасаған, оның 74-і басқа қыздарға бағытталған. Бұл 84 пайызды құрайды. Бұл көрсеткіш жоғары ма? Сыныпта 24 қыз және 10 ұл бар. Егер қыз достарын кездейсоқ таңдаса, 33 сыныптасының 23-і қыз болар еді, яғни шамамен 70%. Айырмашылық бар, бірақ аса үлкен емес. Ұлдарда жағдай басқаша. 25 номинацияның ішінде тек 2-і қыздарға бағытталған. Ұлдардың өз тобына бағытталған номинациялары 92% болған, ал күтілетін көрсеткіш 27% еді.</p>
+</section>
+<section id="заңдылық-пен-механизм" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="заңдылық-пен-механизм"><span class="header-section-number">4.2.2</span> Заңдылық пен механизм</h3>
+<p>Неліктен бір-біріне ұқсас адамдар жиірек байланысады? Байқалатын заңдылық пен оның механизмін ажырата білу маңызды. Гомофилия бұл деректерден көрінетін тұрақты заңдылық. Оны әртүрлі механизмдер тудыруы мүмкін.</p>
+<p>Бірінші механизм адамдардың кездесу мүмкіндіктеріне байланысты. Жоғары білімі бар адамдар бір-бірімен жиірек танысады. Бұл олардың міндетті түрде білімді адамдарды қалайтынын білдірмейді. Олар бірнеше жыл бойы университетте өздері сияқты студенттердің арасында жүрген болуы мүмкін. Хобби, жұмыс орны және тұратын аудан адамдарды сипаттамалары бойынша алдын ала топтастырады. Адам дос таңдайтын орта бастапқыдан-ақ өзіне ұқсас адамдардан тұрады. Мұндай гомофилияны <em>орта жағдайынан туындайтын гомофилия</em> (induced homophily) деп атайды.</p>
+<p>Екінші механизм таңдау әрекетіне байланысты. Ортақ тәжірибесі бар адамдарға тіл табысу оңайырақ. Гендерлік әлеуметтену ұлдар мен қыздардың қызығушылықтарын әртүрлі қалыптастырады. Бала кезінен футбол ойнаған ұлдарға бір-бірімен әңгімелесу жеңілірек болуы мүмкін. Мұндай гомофилияны <em>таңдау гомофилиясы</em> (choice homophily) деп атайды <span class="citation" data-cites="mcpherson1987">(<a href="references.kk.html#ref-mcpherson1987" role="doc-biblioref">McPherson and Smith-Lovin 1987</a>)</span>. Кейде таңдауға тікелей әлеуметтік қысым да әсер етеді: мысалы, отбасы адамнан өз әлеуметтік ортасындағы адаммен некеге тұруды талап етуі мүмкін.</p>
+<p>Жас ұлғайған сайын жыныс бойынша гомофилия әдетте әлсірейді. Он жастағы оқушыларда ол он алты жастағы оқушыларға қарағанда әлдеқайда айқын көрінеді.</p>
+</section>
+<section id="ассортативтілік-коэффициенті" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="ассортативтілік-коэффициенті"><span class="header-section-number">4.2.3</span> Ассортативтілік коэффициенті</h3>
+<p>Номиналдық белгілер (жыныс, сынып, этностық топ) бойынша гомофилияның күшін <em>ассортативтілік коэффициенті</em> өлшейді <span class="citation" data-cites="newman2003">(<a href="references.kk.html#ref-newman2003" role="doc-biblioref">Newman 2003</a>)</span>:</p>
+<p><span id="eq-assortativity"><span class="math display">\[
+r = \frac{\sum_k e_{kk} - \sum_k a_k b_k}{1 - \sum_k a_k b_k}.
+\tag{4.1}\]</span></span></p>
+<p>Мұндағы <span class="math inline">\(e_{kl}\)</span> арқылы <span class="math inline">\(k\)</span> санатындағы түйіндерден <span class="math inline">\(l\)</span> санатындағы түйіндерге бағытталған байланыстардың үлесі белгіленген, яғни араластыру матрицасының тиісті элементін байланыстардың жалпы санына бөлгендегі мән. <span class="math inline">\(a_k = \sum_l e_{kl}\)</span> және <span class="math inline">\(b_k = \sum_l e_{lk}\)</span> шамалары <span class="math inline">\(k\)</span> санатынан басталатын және <span class="math inline">\(k\)</span> санатында аяқталатын байланыстардың үлесін білдіреді. <span class="math inline">\(\sum_k e_{kk}\)</span> қосындысы санаттардың ішіндегі байланыстар үлесіне тең. Ал <span class="math inline">\(\sum_k a_k b_k\)</span> қосындысы байланыстар кездейсоқ араласқанда күтілетін сондай үлесті көрсетеді. Алым кездейсоқ деңгейден асатын айырманы көрсетеді. Бөлім осы айырманы қалыпқа келтіреді: барлық байланыс өз санатының ішінде болса, <span class="math inline">\(r = 1\)</span> болады. <span class="math inline">\(r = 0\)</span> кезінде белгі байланыстың қалыптасуына ықпал етпейді. Теріс мәндер <em>гетерофилияны</em> білдіреді: байланыстар әртүрлі санаттағы түйіндерді жиірек біріктіреді.</p>
+<p>Формуланы <a href="#tbl-mixing" class="quarto-xref"><span>4.1</span></a> кестесіндегі сандар арқылы түсіну оңайырақ. Қосынды белгісінің астындағы <span class="math inline">\(k\)</span> индексі санаттарды кезекпен алады; мұнда екі санат бар: қыздар мен ұлдар. Қыздардан қыздарға бағытталған байланыстардың үлесі <span class="math inline">\(74 / 113 \approx 0{,}655\)</span>, ал ұлдардан ұлдарға бағытталған байланыстардың үлесі <span class="math inline">\(23 / 113 \approx 0{,}204\)</span>. Барлық байланыстың <span class="math inline">\(0{,}858\)</span> үлесі бір санаттың ішінде қалып отыр. Қыздар байланыстардың <span class="math inline">\(a_f \approx 0{,}779\)</span> үлесін жіберіп, <span class="math inline">\(b_f \approx 0{,}673\)</span> үлесін алған. Ұлдарда <span class="math inline">\(a_m \approx 0{,}221\)</span> және $b_m 327. Кездейсоқ араласу жағдайында санат ішіндегі байланыстар үлесі <span class="math inline">\(a_f b_f + a_m b_m \approx 0{,}596\)</span> болар еді. Сандарды формулаға қойсақ, <span class="math inline">\(r \approx (0{,}858 - 0{,}596) / (1 - 0{,}596) \approx 0{,}649\)</span>.</p>
+<p>Мектеп желісінде жыныс бойынша ассортативтілік 0,649-ке тең. Өзін қазақ ұлтына жатқызу белгісі бойынша ол 0,10, ал өзін орыс ұлтына жатқызу бойынша −0,03. Оқушылар достарын ең алдымен жынысына қарай таңдайды. Бұл сыныпта этностық гомофилия іс жүзінде байқалмайды.</p>
+<p>Ассортативтіліктің таңбасын алдын ала болжау пайдалы. Оқушылардың достығы және бір параллельдегі сыныптар: ассортативтілік жоғары, өйткені достардың көбі бір сыныпта оқиды. Достық және көздің түсі: егер көздің түсі этностық тиесіліліктің белгісі болмаса, коэффициент нөлге жуық болады. Жұмыстағы есеп беру қатынастары және жас: ассортативтілік теріс, өйткені басшы көбіне бағынышты қызметкерден жасы үлкен. Тәлімгерлік те гетерофильді: кеңес алу үшін жасы үлкен адамдарға жүгінеді.</p>
+<p>Сандық белгілер (жас, бой, табыс) үшін ассортативтілік деп байланыс ұштарындағы белгі мәндерінің арасындағы Пирсон корреляциясын атайды.</p>
+</section>
+</section>
+<section id="sec-clustering" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="sec-clustering"><span class="header-section-number">4.3</span> Кластерлену</h2>
+<p>«Достарымның достары ол менің де достарым» деген сөзді еске түсірейік. Желіні бір түйіннің, <em>эгоның</em>, көзқарасымен қарастырайық. Оның достарының қандай үлесі өзара дос?</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Анықтама">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Ескертпе</span>Анықтама
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(i\)</span> түйінінің <em>жергілікті кластерлену коэффициенті</em> оның көршілерінің арасындағы байланысқан жұптардың барлық жұптарға қатынасын білдіреді: <span class="math display">\[
+Cl_i = \frac{2 L_i}{d_i (d_i - 1)},
+\]</span> мұндағы <span class="math inline">\(L_i\)</span> арқылы <span class="math inline">\(i\)</span> түйінінің көршілері арасындағы байланыстар саны, ал <span class="math inline">\(d_i\)</span> арқылы осы түйіннің дәрежесі белгіленген.</p>
+</div>
+</div>
+<p>Алымда түйін көршілерінің арасындағы байланыстар саны екі еселеніп тұр. <span class="math inline">\(d_i\)</span> көршіден <span class="math inline">\(d_i (d_i - 1) / 2\)</span> жұп құрастыруға болады, сондықтан бөлімді екіге бөлсек, көршілер жұптарының саны шығады. Алым мен бөлімдегі екі саны қысқарады. Нәтижесінде байланысқан жұптардың саны барлық көрші жұптарының санына бөлінеді. Мысалы, Әселдің үш көршісі және олардың арасында бір байланыс бар: <span class="math inline">\(2 \cdot 1 / (3 \cdot 2) = 1/3\)</span>.</p>
+<p>Егер түйіннің барлық көршісі бір-бірімен байланысқан болса, коэффициент 1-ге тең. Егер бірде-бір жұп байланыспаса, ол 0-ге тең. Оны эгоның кездейсоқ таңдалған екі досының бір-бірімен дос болу ықтималдығы ретінде түсіндіруге болады. Бір ғана көршісі бар түйін үшін коэффициент анықталмайды: көршілер жұбы жоқ.</p>
+<p>«Қайрат пен Нұртас» желісінде (<a href="#fig-toy-cl" class="quarto-xref">сурет&nbsp;<span>4.1</span></a>) Қайраттың достары Нұртас пен Әсел өзара дос. Сондықтан <span class="math inline">\(Cl_{\text{Қайрат}} = 1\)</span>. Нұртас үшін де солай. Әселдің үш досы бар, ал үш жұптың біреуі ғана байланысқан: <span class="math inline">\(Cl_{\text{Әсел}} = 1/3\)</span>. Жаннаның көршілері Әсел мен Арман өзара байланыспаған: <span class="math inline">\(Cl_{\text{Жанна}} = 0\)</span>. Арман үшін коэффициент анықталмайды.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-toy-cl" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-toy-cl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-ties-and-groups.kk_files/figure-html/fig-toy-cl-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-toy-cl-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Сурет&nbsp;4.1: «Қайрат пен Нұртас» желілеріндегі жергілікті кластерлену коэффициенттері
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Түйіндер бойынша жергілікті кластерлену коэффициенттерінің орташа мәні желінің <em>орташа кластерлену коэффициенті</em> деп аталады. «Қайрат пен Нұртас» желісі үшін ол <span class="math inline">\((1 + 1 + 1/3 + 0)/4 \approx 0{,}58\)</span> болады. Бұған қоса, <em>транзитивтілік</em> деп аталатын жаһандық көрсеткіш бар: ол «A түйіні B-мен, B түйіні C-мен байланысқан» түріндегі үштіктердің ішіндегі тұйықталған үштіктердің үлесін көрсетеді. Бұл ұзындығы екі болатын жолдың үшбұрышқа қаншалықты жиі айналатынын өлшейді. Мектеп желісінде бағытты ескермегендегі транзитивтілік 0,34-ке тең. Шамамен әрбір үш жағдайдың бірінде үшбұрыш тұйықталады.</p>
+<p>Достық желілеріне кластерленудің жоғары болуы тән. Достар ортақ мерекелерде кездесіп, бір-бірімен танысады. Әлеуметтік платформалардағы таныстық желілерінде кластерлену одан да жоғары болуы мүмкін. Платформаның өзі достардың достарымен танысуды ұсынады, ал жаңа байланыс орнатудың құны жоқтың қасы. Адамның бір-бірімен қиылыспайтын бірнеше қарым-қатынас ортасы болса университеттегі достары, әріптестері, көршілері кластерлену төмендейді. Өзара байланыстылық сияқты, бұл коэффициенттің де мәні салыстыру арқылы ашылады. <a href="05-random-graphs.kk.html" class="quarto-xref"><span>5</span></a> тарауында мектеп желісінің кластерленуін кездейсоқ желінің кластерленуімен салыстырамыз.</p>
+</section>
+<section id="sec-communities" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="sec-communities"><span class="header-section-number">4.4</span> Қауымдастықтар және модулярлық</h2>
+<p>Үлкен ұжымдар көбіне бірнеше топқа бөлінеді: отыз оқушысы бар сыныпта шағын достар ортасы қалыптасады. <em>Қауымдастық</em> (community) деп өз ішіндегі байланыстары көп, ал желінің қалған бөлігімен байланыстары аз түйіндер тобын атайды.</p>
+<p>Желіні топтарға бөлудің сапасы <em>модулярлық</em> арқылы өлшенеді <span class="citation" data-cites="newman2006">(<a href="references.kk.html#ref-newman2006" role="doc-biblioref">Newman 2006</a>)</span>. Модулярлық топ ішіндегі байланыстар үлесін байланыстар кездейсоқ орналастырылған жағдайда күтілетін үлеспен салыстырады:</p>
+<p><span class="math display">\[
+Q = \sum_k \left(e_{kk} - a_k b_k\right).
+\]</span></p>
+<p>Қосындыда әрбір <span class="math inline">\(k\)</span> тобы үшін топ ішіндегі байланыстар үлесі <span class="math inline">\(e_{kk}\)</span> шамасынан байланыстар кездейсоқ орналасқанда пайда болар еді деген <span class="math inline">\(a_k b_k\)</span> үлесі алынады. Айырма оң болса, топ ішінде кездейсоқ жағдайда күтілгеннен көп байланыс бар деген сөз. Модулярлық барлық топ бойынша осындай артық үлестерді қосады. Әдетте 0,3-тен жоғары мәндер қауымдастықтар құрылымының айқын екенін көрсетеді.</p>
+<p>Белгілеулер <a href="#eq-assortativity" class="quarto-xref"><span>4.1</span></a> формуласындағыдай, тек мұнда санат жыныс емес, топтың нөмірі болады. Модулярлық ассортативтілік коэффициентінің алымымен бірдей. Басқаша айтқанда, ол адамның белгілі бір топқа тиесілігі бойынша гомофилияны өлшейді. Қауымдастықтарды іздеу алгоритмдері модулярлығы ең жоғары болатын бөліністі табуға тырысады. Барлық мүмкін бөліністі тек шағын желілер үшін ғана тексеруге болады. 34 оқушыдан тұратын сынып үшін бұл әлі де мүмкін. Нәтиже <a href="#fig-communities" class="quarto-xref"><span>4.2</span></a> суретінде көрсетілген.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-communities" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-communities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="04-ties-and-groups.kk_files/figure-html/fig-communities-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-communities-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Сурет&nbsp;4.2: Мектеп желісіндегі қауымдастықтар (модульдік бойынша оңтайлы бөлу). Түс қауымдастықты, пішін жынысты көрсетеді: қыздарға шеңбер, ұлдарға шаршы
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Оңтайлы бөлу 5 топты анықтайды, ал модулярлық мәні 0,41-ке тең. Сыныптағы барлық ұл бір қауымдастыққа кірген. Олармен бірге бір қыз да осы топқа енген. Қыздар үш топқа бөлінген. Бесінші «топты» оқшау қалған оқушы құрайды. Қауымдастықтар арасындағы байланыс аз; суретте олар басқа түспен белгіленген. Үлкен желілерде жуықтау алгоритмдері қолданылады. Олардың түрі өте көп, әрі бір-бірінен өзгеше нәтижелер беруі жиі кездеседі. <a href="#tbl-algorithms" class="quarto-xref"><span>4.2</span></a> кестесінде igraph пакетінің оңтайлы алгоритмі, Лувен алгоритмі, ашкөз алгоритм, кездейсоқ жүрістер алгоритмі және жетекші меншікті вектор алгоритмі салыстырылған. Олардың көпшілігі тек бағытталмаған желілерде жұмыс істейді, сондықтан қолданар алдында байланыстардың бағыты ескерілмейді. Соңғы баған бөліністің оңтайлы нәтижеге қаншалықты сәйкес келетінін көрсетеді (түзетілген Рэнд индексі: толық сәйкестік кезінде 1, ал кездейсоқ сәйкестік жағдайында шамамен 0).</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-algorithms" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-algorithms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Кесте&nbsp;4.2: Мектеп желісін әртүрлі алгоритмдер арқылы қауымдастықтарға бөлу. Модулярлық Q көрсеткіші желінің бағытталмаған нұсқасы үшін есептелген
+</figcaption>
+<div aria-describedby="tbl-algorithms-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Функция</th>
+<th style="text-align: right;">Топтар</th>
+<th style="text-align: right;">Q</th>
+<th style="text-align: right;">Сәйкестік</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>cluster_optimal</code></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0,39</td>
+<td style="text-align: right;">1,00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cluster_louvain</code></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0,39</td>
+<td style="text-align: right;">0,78</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cluster_fast_greedy</code></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0,39</td>
+<td style="text-align: right;">0,70</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cluster_walktrap</code></td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0,38</td>
+<td style="text-align: right;">0,64</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cluster_leading_eigen</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0,33</td>
+<td style="text-align: right;">0,32</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Осыдан шығатын практикалық кеңес: бір ғана алгоритмге сүйенбеңіз. Бірнеше алгоритмді қолданып, нәтижелері өзара сәйкес келетін топтарға көбірек сенген дұрыс. Бір топтан екіншісіне ауысып отыратын түйіндер әдетте қауымдастықтардың шекарасында орналасады.</p>
+<p>Қауымдастықтарды ресми топтармен салыстыру да қызықты. Сол мектептің тоғызыншы сыныптар параллелінде достық қауымдастықтары негізінен сыныптармен сәйкес келгенімен, көптеген шағын топтар сынып шегінен тыс та қалыптасқан. Ресми топтардың шекарасын кесіп өтетін бейресми топтар оқушының қалай оқитынына және өзін қалай сезінетініне байланысты. Мұндай сұрақтарға енді жай сипаттама емес, модельдер қажет.</p>
+</section>
+<section id="sec-ties-r" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="sec-ties-r"><span class="header-section-number">4.5</span> R тілінде</h2>
+<p>Диадаларды түгендеу және өзара байланыстылық коэффициенті:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dyad_census</span>(school)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">reciprocity</span>(school)                 <span class="co"># 2M / L</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">reciprocity</span>(school, <span class="at">mode =</span> <span class="st">"ratio"</span>) <span class="co"># M / (M + A)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Ассортативтілік пен кластерлену. <code>assortativity_nominal()</code> функциясы санаттарды фактор немесе бүтін сан түрінде қабылдайды. Сандық белгілер үшін <code>assortativity()</code> функциясы қолданылады:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">assortativity_nominal</span>(school, <span class="fu">factor</span>(<span class="fu">V</span>(school)<span class="sc">$</span>sex), <span class="at">directed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">transitivity</span>(toy, <span class="at">type =</span> <span class="st">"local"</span>)    <span class="co"># Дәрежесі 2-ден төмен түйіндер үшін NaN.</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">transitivity</span>(toy, <span class="at">type =</span> <span class="st">"average"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">transitivity</span>(<span class="fu">as_undirected</span>(school), <span class="at">type =</span> <span class="st">"global"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>as_undirected()</code> функциясы байланыстардың бағытын алып тастайды. <code>mode</code> аргументі асимметриялы байланыстармен не істелетінін анықтайды: <code>"collapse"</code> кез келген байланысты бағытталмаған байланысқа айналдырады, <code>"mutual"</code> тек өзара байланыстарды қалдырады, ал <code>"each"</code> әр бағытталған байланысты жеке бағытталмаған байланысқа айналдырады.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>und <span class="ot">&lt;-</span> <span class="fu">as_undirected</span>(school, <span class="at">mode =</span> <span class="st">"collapse"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">cluster_louvain</span>(und)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">membership</span>(cl)                       <span class="co"># Әр түйіннің топ нөмірі</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">modularity</span>(cl)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">compare</span>(cl, <span class="fu">cluster_walktrap</span>(und), <span class="at">method =</span> <span class="st">"adjusted.rand"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(cl, und)                        <span class="co"># топтар және топаралық қатынастар</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="sec-ties-ex" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="sec-ties-ex"><span class="header-section-number">4.6</span> Сұрақтар мен жаттығулар</h2>
+<ol type="1">
+<li>Желідегі 100 бағытталған байланыстың 30-ы 15 өзара жұп құрайды. Өзара байланыстылық коэффициентінің екі нұсқасын да есептеңіз. Қосымша нені білу қажет?</li>
+<li>Күтілетін өзара байланыстылық деңгейі бойынша мына желілерді жоғарыдан төменге қарай орналастырыңыз: достық, ең жақын достық, үй тапсырмасына көмектесу, жақтырмау, дәйексөз келтіру. Ретінің себебін түсіндіріңіз.</li>
+<li>Мектеп сыныбындағы ұлдар қыздарға тағы 10 номинация жіберді делік. <a href="#tbl-mixing" class="quarto-xref"><span>4.1</span></a> кестесін пайдаланып, жыныс бойынша ассортативтілік коэффициентін қайта есептеңіз.</li>
+<li>Ассортативтілігі теріс болатын желі мен белгінің мысалын ұсыныңыз.</li>
+<li>«Қайрат пен Нұртас» желісіне Әсел мен Арманның арасында байланыс қоссақ, желінің орташа кластерлену коэффициенті қалай өзгереді?</li>
+</ol>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-fryer2007" class="csl-entry" role="listitem">
+Fryer, Roland G. 2007. <span>“Guess Who’s Been Coming to Dinner? Trends in Interracial Marriage over the 20th Century.”</span> <em>Journal of Economic Perspectives</em> 21 (2): 71‑90.
+</div>
+<div id="ref-mcpherson1987" class="csl-entry" role="listitem">
+McPherson, J. Miller and Lynn Smith-Lovin. 1987. <span>“Homophily in Voluntary Organizations: Status Distance and the Composition of Face-to-Face Groups.”</span> <em>American Sociological Review</em> 52 (3): 370‑379.
+</div>
+<div id="ref-mcpherson2001" class="csl-entry" role="listitem">
+McPherson, Miller, Lynn Smith-Lovin and James M. Cook. 2001. <span>“Birds of a Feather: Homophily in Social Networks.”</span> <em>Annual Review of Sociology</em> 27: 415‑444.
+</div>
+<div id="ref-newman2003" class="csl-entry" role="listitem">
+Newman, M. E. J. 2003. <span>“Mixing Patterns in Networks.”</span> <em>Physical Review E</em> 67: 026126.
+</div>
+<div id="ref-newman2006" class="csl-entry" role="listitem">
+Newman, M. E. J. 2006. <span>“Modularity and Community Structure in Networks.”</span> <em>Proceedings of the National Academy of Sciences</em> 103 (23): 8577‑8582.
+</div>
+<div id="ref-verbrugge1977" class="csl-entry" role="listitem">
+Verbrugge, Lois M. 1977. <span>“The Structure of Adult Friendship Choices.”</span> <em>Social Forces</em> 56 (2): 576‑597.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./03-centrality.kk.html" class="pagination-link" aria-label="Орталықтылық">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Орталықтылық</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./05-random-graphs.kk.html" class="pagination-link" aria-label="Кездейсоқ графтар">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Кездейсоқ графтар</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Әлеуметтік желілік талдауға кіріспе. Автор: Дархан Медеуов.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Бұл кітап <a href="https://quarto.org/">Quarto</a> көмегімен жасалған.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

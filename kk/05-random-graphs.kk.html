@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="kk" xml:lang="kk"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Кездейсоқ графтар: Әлеуметтік желілік талдауға кіріспе</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./06-ergm.kk.html" rel="next">
+<link href="./04-ties-and-groups.kk.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f2f553a25c8c443dad0d61a5c444ed52.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Нәтиже табылмады",
+    "search-matching-documents-text": "сәйкес құжаттар",
+    "search-copy-link-title": "Іздеу сілтемесін көшіру",
+    "search-hide-matches-text": "Қосымша сәйкестіктерді жасыру",
+    "search-more-match-text": "осы құжатта тағы бір сәйкестік",
+    "search-more-matches-text": "осы құжатта тағы сәйкестіктер",
+    "search-clear-button-title": "Тазарту",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Болдырмау",
+    "search-submit-button-title": "Іздеу",
+    "search-label": "Іздеу"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05-random-graphs.kk.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Кездейсоқ графтар</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Іздеу" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Әлеуметтік желілік талдауға кіріспе</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Іздеу"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Титул парағы</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Алғысөз</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Терминдер сөздігі</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-networks.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Желілер мен графтар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-graph-theory.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Графтар теориясының негізгі ұғымдары</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-centrality.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Орталықтылық</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-ties-and-groups.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Өзара байланыстылық, гомофилия, кластерлену</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-random-graphs.kk.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Кездейсоқ графтар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-ergm.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Кездейсоқ графтардың экспоненциалды модельдері</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-semantic-networks.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Практикум: семантикалық желі</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Әдебиеттер</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+<div class="quarto-sidebar-footer"><div class="sidebar-footer-item">
+<p>Серияның бірінші бөлімі: <a href="https://cssbook.elumiti.kz/" class="sidebar-series-link">«Статистикаға кіріспе және R тілінде бағдарламалау»</a></p>
+<p><a href="https://darkhanmedeuov.github.io/intro_sna_book/" class="sidebar-lang-link">Орыс тіліндегі нұсқасы</a></p>
+</div></div></nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Мазмұны</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-why-random" id="toc-sec-why-random" class="nav-link active" data-scroll-target="#sec-why-random"><span class="header-section-number">5.1</span> Кездейсоқ желілер не үшін қажет?</a></li>
+  <li><a href="#sec-gnp" id="toc-sec-gnp" class="nav-link" data-scroll-target="#sec-gnp"><span class="header-section-number">5.2</span> G(N, L) және G(N, p) модельдері</a></li>
+  <li><a href="#sec-number-of-ties" id="toc-sec-number-of-ties" class="nav-link" data-scroll-target="#sec-number-of-ties"><span class="header-section-number">5.3</span> Байланыстар саны</a></li>
+  <li><a href="#sec-random-degree" id="toc-sec-random-degree" class="nav-link" data-scroll-target="#sec-random-degree"><span class="header-section-number">5.4</span> Дәрежелердің үлестірімі</a></li>
+  <li><a href="#sec-random-vs-real" id="toc-sec-random-vs-real" class="nav-link" data-scroll-target="#sec-random-vs-real"><span class="header-section-number">5.5</span> Кездейсоқ және нақты желілер</a></li>
+  <li><a href="#sec-random-r" id="toc-sec-random-r" class="nav-link" data-scroll-target="#sec-random-r"><span class="header-section-number">5.6</span> R тілінде</a></li>
+  <li><a href="#sec-random-ex" id="toc-sec-random-ex" class="nav-link" data-scroll-target="#sec-random-ex"><span class="header-section-number">5.7</span> Сұрақтар мен жаттығулар</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-random" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Кездейсоқ графтар</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Осы уақытқа дейін желілерді сипаттап келдік: түйін дәрежелерін, орталықтылықты, өзара байланыстылықты және кластерленуді есептедік. Сипаттау желінің қандай екенін көрсетеді. Келесі қадам оны қандай үдерістер қалыптастырғанын түсіну. Ол үшін желіні ұқсас қасиеттерімен қайта құруға мүмкіндік беретін шағын ережелер жиынтығынан тұратын <em>модельдер</em> жасалады. Бұл тарауда байланыстар мүлде кездейсоқ пайда болатын ең қарапайым модель қарастырылады. Ол басқа, күрделірек модельдерді салыстыратын бастапқы негіз болады.</p>
+<section id="sec-why-random" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-why-random"><span class="header-section-number">5.1</span> Кездейсоқ желілер не үшін қажет?</h2>
+<p>Бір-бірімен әлі танысып үлгермеген бірінші курс студенттерін елестетейік. Олардың желісі бос: түйіндер бар, бірақ байланыстар жоқ. Бірте-бірте студенттер танысады, бірге киноға барады, емтихандарға дайындалады. Байланыстар бірінен соң бірі пайда болады. Бірнеше айдан кейін достар топтары мен жеке қалған студенттері бар достық желісі қалыптасады.</p>
+<p>Бұл желі қандай заңдылықтарға сай қалыптасады? Алғашқы таныстықтардың кездейсоқтыққа тәуелді тұстары көп: мысалы, кімнің кіммен бір партада отырғаны. Күрделі ортаны модельдеудің ең қарапайым жолы: оны кездейсоқтық арқылы сипаттау. Бірақ кейін белгілі бір ережелер іске қосылады. Екі студенттің ортақ досы болса, олардың танысу ықтималдығы бір-бірін кездейсоқ таңдаған екі студенттікіне қарағанда жоғары болады. Әрбір жаңа байланыс кейінгі байланыстардың пайда болу ықтималдығын өзгертеді.</p>
+<p>Ережелердің ықпалын кездейсоқтықтан ажырату үшін салыстыруға болатын бастапқы үлгі қажет. Байланыстар мүлде кездейсоқ пайда болады деп елестетейік. Мұндай жағдайда қандай желілер түзіледі? Егер бақыланған желінің белгілі бір сипаттамасы кездейсоқ желілердегідей болса, оны бөлек түсіндіру қажет емес: мұндай нәтиже кездейсоқтықтың өзінен-ақ туындауы мүмкін. Ал айырмашылық болса, оны түсіндіретін механизм керек. Статистикада бақылауларды осылай салыстыру үшін <em>нөлдік модель</em> қолданылады.</p>
+</section>
+<section id="sec-gnp" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-gnp"><span class="header-section-number">5.2</span> G(N, L) және G(N, p) модельдері</h2>
+<p>Желі түйіндер мен байланыстардан тұрады. Түйіндер саны <span class="math inline">\(N\)</span> алдын ала белгілі деп алайық. Енді түйіндердің қай жұптарын байланыстыру керегін анықтау қалады. Мұны кездейсоқ түрде орындаудың классикалық екі тәсілі бар.</p>
+<p><span class="math inline">\(G(N, L)\)</span> моделінде <span class="math inline">\(L\)</span> байланыс түйіндер жұптарына кездейсоқ бөлінеді. Бұл модельді венгр математиктері Пал Эрдёш пен Альфред Реньи ұсынған <span class="citation" data-cites="erdos1959">(<a href="references.kk.html#ref-erdos1959" role="doc-biblioref">Erdős and Rényi 1959</a>)</span>. <span class="math inline">\(G(N, p)\)</span> моделінде әрбір түйін жұбы басқа жұптарға тәуелсіз түрде <span class="math inline">\(p\)</span> ықтималдығымен байланысады. Бұл модельді олардан тәуелсіз америкалық математик Эдгар Гилберт ұсынған <span class="citation" data-cites="gilbert1959">(<a href="references.kk.html#ref-gilbert1959" role="doc-biblioref">Gilbert 1959</a>)</span>. Бірінші модельде байланыстар саны тұрақты болады, ал екіншісінде байланыстың пайда болу ықтималдығы бекітіледі. Біз екінші модельді қарастырамыз: онда желі қасиеттерін есептеу жеңілірек, ал нақты желілерде байланыстар саны, әдетте, алдын ала берілмейді.</p>
+<p><span class="math inline">\(G(N, p)\)</span> моделі бойынша желі құру оңай.</p>
+<ol type="1">
+<li>Байланыстары жоқ <span class="math inline">\(N\)</span> түйін алыңыз.</li>
+<li>Түйіндердің әрбір жұбы үшін 0 мен 1 аралығынан кездейсоқ сан таңдаңыз. Егер ол <span class="math inline">\(p\)</span>-дан кіші болса, жұпты байланыстырыңыз. Әйтпесе, оларды байланыссыз қалдырыңыз.</li>
+<li>Бағытталмаған желіде 2-қадам <span class="math inline">\(N(N-1)/2\)</span> жұптың әрқайсысы үшін, ал бағытталған желіде <span class="math inline">\(N(N-1)\)</span> реттелген жұптың әрқайсысы үшін орындалады.</li>
+</ol>
+<p>Негізінде, іргелестік матрицасының әрбір ұяшығы үшін ықтималдығы <span class="math inline">\(p\)</span> болатын монета лақтырылады. Әр іске қосу жаңа желі береді; оны модельдің <em>іске асуы</em> деп атайды. Іске асулар саны шексіз көп. Жекелеген іске асудың өзі онша қызық емес. Маңыздысы, көптеген іске асулардағы желі сипаттамаларының үлестірімі: байланыстар саны, орташа дәреже, кластерлену.</p>
+<p>Кездейсоқ желіні нақты желімен салыстыру үшін <span class="math inline">\(p\)</span> мәнін қалай таңдау керек? Ең қисындысы ол нақты желінің тығыздығын алу. Сонда кездейсоқ желілерде орта есеппен нақты желідегідей байланыс болады. Мектеп желісі үшін <span class="math inline">\(p = 0{,}1007\)</span>. <a href="#fig-real-random" class="quarto-xref"><span>5.1</span></a> суретінде бақыланған желі кездейсоқ желілердің бірімен салыстырылған.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-real-random" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-real-random-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05-random-graphs.kk_files/figure-html/fig-real-random-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-real-random-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Сурет&nbsp;5.1: Мектеп оқушыларының желісі (сол жақта) және түйіндер саны мен тығыздығы бірдей кездейсоқ желі (оң жақта)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Айырмашылық бірден байқалады. Кездейсоқ желіде түйіндердің басым бөлігінің байланыс саны шамалас, айқын хабтар жоқ. Тығыз достар топтары да байқалмайды: байланыстар біркелкі шашыраған. Ал нақты желіде ядро мен шеткі бөлік, сондай-ақ бір-бірімен ішкі байланыстары сыртқы байланыстардан жиірек топтар бар.</p>
+</section>
+<section id="sec-number-of-ties" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-number-of-ties"><span class="header-section-number">5.3</span> Байланыстар саны</h2>
+<p>Кездейсоқ желідегі байланыстар саны да кездейсоқ шама. Алдымен бағытталмаған желі үшін оның үлестірімін табайық. Түйіндердің жұп санын <span class="math inline">\(M = N(N-1)/2\)</span> деп белгілейік. Желінің дәл <span class="math inline">\(L\)</span> байланыстан тұру ықтималдығы үш көбейткіштің көбейтіндісі арқылы өрнектеледі. Таңдалған <span class="math inline">\(L\)</span> жұптың байланысқан болу ықтималдығы <span class="math inline">\(p^L\)</span>-ға тең. Қалған <span class="math inline">\(M - L\)</span> жұптың байланыссыз қалу ықтималдығы <span class="math inline">\((1-p)^{M-L}\)</span> болады. <span class="math inline">\(M\)</span> жұптың ішінен <span class="math inline">\(L\)</span> жұпты таңдаудың тәсілдер саны биномиал коэффициентімен беріледі. Демек,</p>
+<p><span class="math display">\[
+P(L) = \binom{M}{L} p^L (1-p)^{M-L}.
+\]</span></p>
+<p><span class="math inline">\(P(L)\)</span> жазбасы «байланыстар саны дәл <span class="math inline">\(L\)</span> болу ықтималдығы» деп оқылады. Оң жақта алдыңғы абзацтағы үш көбейткіш өзара көбейтіледі. <span class="math inline">\(p^L\)</span> өрнегі <span class="math inline">\(p\)</span> санының өзіне-өзін <span class="math inline">\(L\)</span> рет көбейтілгенін білдіреді: тәуелсіз оқиғалардың ықтималдықтары көбейтіледі. <span class="math inline">\(\binom{M}{L}\)</span> өрнегі <em>биномиал коэффициенті</em> деп аталады және «<span class="math inline">\(M\)</span> элементтің ішінен <span class="math inline">\(L\)</span> элементті таңдау тәсілдерінің саны» деп оқылады. Ол <span class="math inline">\(M\)</span> жұптың ішінен <span class="math inline">\(L\)</span> жұпты қанша тәсілмен таңдауға болатынын көрсетеді. Мысалы, <span class="math inline">\(\binom{4}{2} = 6\)</span>: төрт жұптың ішінен екеуін алты түрлі тәсілмен таңдауға болады. Ол <span class="math inline">\(\frac{M!}{L!\,(M - L)!}\)</span> формуласы арқылы есептеледі. Леп белгісі <em>факториалды</em> білдіреді: берілген санға дейінгі барлық натурал сандардың көбейтіндісі. Мысалы, <span class="math inline">\(4! = 1 \cdot 2 \cdot 3 \cdot 4 = 24\)</span>.</p>
+<p>Бұл биномиал үлестірімі, яғни <span class="math inline">\(M\)</span> тәуелсіз сынақтағы сәтті нәтижелер санының үлестірімі. Оның математикалық күтімі:</p>
+<p><span class="math display">\[
+\bar L = pM = p\,\frac{N(N-1)}{2},
+\]</span></p>
+<p>ал орташа дәреже:</p>
+<p><span id="eq-mean-degree-random"><span class="math display">\[
+\bar d = \frac{2\bar L}{N} = p(N - 1).
+\tag{5.1}\]</span></span></p>
+<p><em>Математикалық күтім</em> деп кездейсоқ шаманың қайталанулар саны өте көп болғандағы орташа мәнін атайды. <span class="math inline">\(L\)</span> әрпінің үстіндегі сызық та орташа мәнді білдіреді. Бірінші формула орта есеппен барлық <span class="math inline">\(M\)</span> жұптың <span class="math inline">\(p\)</span> үлесі байланысатынын көрсетеді. Екінші формула <a href="02-graph-theory.kk.html#eq-mean-degree" class="quarto-xref"><span>2.2</span></a> формуласындай, <a href="02-graph-theory.kk.html" class="quarto-xref"><span>2</span></a> тарауындағыдай есептеледі: байланыстар саны екі еселеніп, түйіндер санына бөлінеді. Қысқартқаннан кейін қарапайым ереже қалады: орташа дәреже байланыс ықтималдығын ықтимал көршілер санына, яғни <span class="math inline">\(N - 1\)</span>-ге көбейткенге тең.</p>
+<p>Мысалы, <span class="math inline">\(p = 0{,}1\)</span> болатын 100 түйінді кездейсоқ желіде <span class="math inline">\(0{,}1 \cdot 4950 = 495\)</span> байланыс күтіледі, ал орташа дәреже <span class="math inline">\(0{,}1 \cdot 99 = 9{,}9\)</span> болады. Бағытталған желіде жұптар саны екі есе көп: <span class="math inline">\(M = N(N-1)\)</span>, ал кіріс және шығыс дәрежелерінің орташа мәндері <span class="math inline">\(p(N-1)\)</span>-ге тең.</p>
+<p>Мектеп желісіндегі күтілетін байланыстар саны <span class="math inline">\(0{,}1007 \cdot 34 \cdot 33 = 113\)</span>, яғни бақыланған мәнге тең. Бұл заңды: <span class="math inline">\(p\)</span> желі тығыздығына қарай таңдалды. <a href="#fig-ties-dist" class="quarto-xref"><span>5.2</span></a> суретінде кездейсоқ желілердің мың іске асуындағы байланыстар санының үлестірімі көрсетілген. Бақыланған мән үлестірімнің орта тұсына түседі. Бірақ шашырау ауқымы кең: кездейсоқ желілерде 83 пен 151 аралығында байланыс болады.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-ties-dist" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ties-dist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05-random-graphs.kk_files/figure-html/fig-ties-dist-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ties-dist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Сурет&nbsp;5.2: Мектептегі әлеуметтік желінің параметрлеріне сәйкес модельденген 1000 кездейсоқ желідегі байланыстар саны. Сызық биномиалдық үлестірімді, ал тік сызық нақты желідегі байланыстар санын көрсетеді.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-random-degree" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-random-degree"><span class="header-section-number">5.4</span> Дәрежелердің үлестірімі</h2>
+<p>Осыған ұқсас пайымдау арқылы түйін дәрежелерінің үлестірімін табуға болады. Түйін қалған <span class="math inline">\(N - 1\)</span> түйіннің әрқайсысымен <span class="math inline">\(p\)</span> ықтималдығымен, бір-бірінен тәуелсіз байланыса алады. Оның дәл <span class="math inline">\(d\)</span> байланысы болу ықтималдығы:</p>
+<p><span class="math display">\[
+p(d) = \binom{N-1}{d} p^d (1-p)^{N-1-d}.
+\]</span></p>
+<p>Формула байланыстар санына арналған формулаға ұқсайды. Бірақ сынақ саны енді <span class="math inline">\(M\)</span> емес, <span class="math inline">\(N - 1\)</span>: түйіннің әрбір ықтимал көршісіне бір сынақтан келеді. <span class="math inline">\(p^d\)</span> көбейткіші пайда болған <span class="math inline">\(d\)</span> байланысты, ал <span class="math inline">\((1-p)^{N-1-d}\)</span> қалған, пайда болмаған байланыстарды сипаттайды. Биномиал коэффициент <span class="math inline">\(N - 1\)</span> үміткердің ішінен <span class="math inline">\(d\)</span> көршіні таңдаудың неше тәсілі барын есептейді.</p>
+<p>Нақты желілер, әдетте, <em>сирек</em>: ықтимал байланыстардың өте аз бөлігі ғана жүзеге асады. <span class="math inline">\(p\)</span> аз болғанда биномиал үлестірім <em>Пуассон үлестірімімен</em> жақсы жуықталады:</p>
+<p><span id="eq-poisson"><span class="math display">\[
+p(d) = e^{-\bar d}\, \frac{\bar d^{\,d}}{d!}.
+\tag{5.2}\]</span></span></p>
+<p><span class="math inline">\(e\)</span> әрпі математикалық тұрақтыны білдіреді: <span class="math inline">\(e \approx 2{,}718\)</span>. <span class="math inline">\(e^{-\bar d}\)</span> өрнегі <span class="math inline">\(e\)</span> санының «минус орташа дәреже» көрсеткішіне шығарылғанын білдіреді. <span class="math inline">\(\bar d^{\,d}\)</span> орташа дәреженің <span class="math inline">\(d\)</span> дәрежесіне шығарылғанын көрсетеді. Мұнда «дәреже» сөзі екі мағынада қолданылады: түйіннің байланыстар саны және математикалық амал. <span class="math inline">\(d!\)</span> белгісі <span class="math inline">\(d\)</span> санының факториалын білдіреді. Мысалы, орташа дәреже 3 болғанда, түйінде дәл екі байланыс болу ықтималдығы <span class="math inline">\(e^{-3} \cdot 3^2 / 2! \approx 0{,}05 \cdot 9 / 2 \approx 0{,}22\)</span> болады.</p>
+<p>Пуассон үлестірімі белгілі бір уақыт аралығындағы сирек оқиғалар санын сипаттайды. Мысалы, кешкі уақытта жарақат пунктіне аяғы сынған қанша науқас түскенін осылай модельдеуге болады. Оның жалғыз параметрі <span class="math inline">\(\lambda\)</span> оқиғалардың орташа санына тең. Бұл жерде ол орташа дәреже <span class="math inline">\(\bar d\)</span>. Пуассон үлестірімі биномиал үлестірімнен ыңғайлырақ: ол екі емес, бір ғана параметрге тәуелді және желі өлшеміне <span class="math inline">\(N\)</span> тәуелді болмайды. Сондықтан кездейсоқ графтың дәрежелер үлестірімі көбіне пуассондық үлестірім деп, ал графтың өзі пуассондық граф деп аталады.</p>
+<p><a href="#fig-degree-poisson" class="quarto-xref"><span>5.3</span></a> суретінде мектеп желісіндегі кіріс дәрежелердің үлестірімі теориялық үлестірімдермен салыстырылады. Биномиал және пуассон үлестірімдері бір-біріне өте жақын. Ал нақты желідегі үлестірім олардан едәуір ерекшеленеді. Онда бір байланысы бар түйіндер де, алты және одан көп байланысы бар түйіндер де көбірек. Орташа дәрежелі түйіндер күтілгеннен аз. Нақты желі үлестірімі кеңірек және оңға қарай қисайған.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-degree-poisson" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-degree-poisson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05-random-graphs.kk_files/figure-html/fig-degree-poisson-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-degree-poisson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Сурет&nbsp;5.3: Мектептегі әлеуметтік желідегі кіріс дәрежелерінің үлестірімі және кездейсоқ графтың теориялық үлестірімдері
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-random-vs-real" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-random-vs-real"><span class="header-section-number">5.5</span> Кездейсоқ және нақты желілер</h2>
+<p>Нақты желі мен кездейсоқ желілерді бірден бірнеше сипаттама бойынша салыстырайық. <a href="#tbl-random" class="quarto-xref"><span>5.1</span></a> кестесінде әр сипаттаманың мектеп желісіндегі мәні, мың кездейсоқ желі бойынша орташа мәні және кездейсоқ желілердің 95%-ы түсетін аралық берілген.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-random" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-random-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Кесте&nbsp;5.1: Мектептегі әлеуметтік желі және түйіндер саны мен байланыс тығыздығы бірдей 1000 кездейсоқ желі
+</figcaption>
+<div aria-describedby="tbl-random-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 53%">
+<col style="width: 7%">
+<col style="width: 23%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Көрсеткіш</th>
+<th style="text-align: right;">Мектеп</th>
+<th style="text-align: right;">Кездейсоқ: орташа мән</th>
+<th style="text-align: right;">кездейсоқ 95%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Байланыстар саны</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">94 ... 133</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Өзара байланыстылық</td>
+<td style="text-align: right;">0,41</td>
+<td style="text-align: right;">0,10</td>
+<td style="text-align: right;">0,03 ... 0,18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Кластерлену</td>
+<td style="text-align: right;">0,34</td>
+<td style="text-align: right;">0,19</td>
+<td style="text-align: right;">0,12 ... 0,24</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Кіріс дәрежелерінің шашырауы (стандартты ауытқу)</td>
+<td style="text-align: right;">2,28</td>
+<td style="text-align: right;">1,72</td>
+<td style="text-align: right;">1,30 ... 2,17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Шығыс дәрежелерінің шашырауы (стандартты ауытқу)</td>
+<td style="text-align: right;">2,89</td>
+<td style="text-align: right;">1,71</td>
+<td style="text-align: right;">1,29 ... 2,14</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Орташа қашықтық</td>
+<td style="text-align: right;">3,10</td>
+<td style="text-align: right;">2,90</td>
+<td style="text-align: right;">2,58 ... 3,32</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Диаметр</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5 ... 9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Байланыстар саны, орташа қашықтық және диаметр бойынша мектеп желісі кездейсоқ желілерге тән сипатқа ие. Ал үш көрсеткіш айқын ерекшеленеді. Мектеп желісіндегі кластерлену 0,34, ал кездейсоқ желілерде орта есеппен 0,19. Мың кездейсоқ желінің бірде-бірі бақыланған мәнге жетпеді. Мектеп желісінің өзара байланыстылығы кездейсоқ желідегіден төрт есе жоғары: кездейсоқ желіде жауап байланысының пайда болу ықтималдығы небәрі <span class="math inline">\(p\)</span>. Мектеп желісіндегі дәрежелердің шашырауы да кездейсоқ желілердің басым көпшілігінен жоғары. <a href="#fig-sims" class="quarto-xref"><span>5.4</span></a> суреті кластерлену мен өзара байланыстылықтың үлестірімдерін көрсетеді.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-sims" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="05-random-graphs.kk_files/figure-html/fig-sims-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sims-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Сурет&nbsp;5.4: 1000 кездейсоқ желідегі кластерлену мен өзара байланыстылық көрсеткіштері. Тік сызық мектептегі әлеуметтік желінің көрсеткішін білдіреді
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Мұндай айырмашылықтар тек мектеп сыныбында ғана байқалмайды. Кластерленудің жоғары болуы мен дәрежелер үлестірімінің оңға қарай қисайуы көптеген нақты желілерге тән: достық желілеріне, ғылыми бірлескен авторлық желілеріне, ақуыздардың өзара әрекеттесу желілеріне және интернетке <span class="citation" data-cites="barabasi2016">(<a href="references.kk.html#ref-barabasi2016" role="doc-biblioref">Barabási 2016</a>)</span>.</p>
+<section id="шағын-әлем" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="шағын-әлем"><span class="header-section-number">5.5.1</span> Шағын әлем</h3>
+<p>Орташа қашықтықтардың сәйкес келуі де маңызды тұжырым жасауға мүмкіндік береді. Жер бетіндегі кез келген екі адамды бірнеше қол алысу ғана бөліп тұратыны бізді жиі таңғалдырады. Алайда кездейсоқ желінің өзінде қашықтықтың қысқа болуы заңды. Егер әр түйіннің орта есеппен <span class="math inline">\(\bar d\)</span> көршісі болса, онда <span class="math inline">\(k\)</span> қадамда шамамен <span class="math inline">\(\bar d^{\,k}\)</span> түйінге жетуге болады. <span class="math inline">\(N\)</span> түйіннен тұратын бүкіл желіге жету үшін <span class="math inline">\(\bar d^{\,k} \approx N\)</span> болуы керек, демек,</p>
+<p><span class="math display">\[
+k \approx \frac{\ln N}{\ln \bar d}.
+\]</span></p>
+<p><span class="math inline">\(\approx\)</span> таңбасы «шамамен тең» деп оқылады. <span class="math inline">\(\ln\)</span> белгісі натурал логарифмді білдіреді. Логарифм берілген санды алу үшін негізді қандай дәрежеге шығару керегін көрсетеді. Формула <span class="math inline">\(\bar d^{\,k} = N\)</span> теңдігінен шығады: екі жақтың да логарифмін алсақ, <span class="math inline">\(k \ln \bar d = \ln N\)</span> болады. Формуладан негізгі қорытындыны есептемей-ақ байқауға болады. Қадамдар саны желі көлемінің логарифміне сай өседі, яғни өте баяу артады. Егер желі мың есе үлкейсе, әр адамның шамамен 150 танысы болған жағдайда, қадамдар саны бар болғаны <span class="math inline">\(\ln 1000 / \ln 150 \approx 1{,}4\)</span>-ке өседі.</p>
+<p>Әрқайсысының шамамен 150 танысы бар сегіз миллиард адам үшін <span class="math inline">\(\ln(8 \cdot 10^9)/\ln 150 \approx 4{,}6\)</span> шығады. Әлем адамдардың ерекше қасиеттеріне байланысты емес, кездейсоқ байланыстары бар кез келген үлкен желіде қашықтық қысқа болатындықтан шағын көрінеді.</p>
+</section>
+<section id="әрі-қарай" class="level3" data-number="5.5.2">
+<h3 data-number="5.5.2" class="anchored" data-anchor-id="әрі-қарай"><span class="header-section-number">5.5.2</span> Әрі қарай</h3>
+<p>Кездейсоқ модель байланыстар санын, орташа дәрежені және қашықтықтарды жақсы сипаттайды. Бірақ өзара байланыстылықты, кластерленуді және дәрежелердің теңсіздігін түсіндіре алмайды. Модель шынайырақ болуы үшін байланыстың пайда болу ықтималдығы контекстке тәуелді болуы керек. Бұрыннан бар байланысқа жауап ретінде туындайтын жаңа байланысқа қосымша мүмкіндік берілуі тиіс. Үшбұрышты тұйықтайтын байланысқа да осындай артықшылық берілуі керек. Байланысы көп түйінге апаратын байланыс та қосымша артықшылық алуы мүмкін, ал байланысы жоқ түйінге апаратын байланысқа керісінше шектеу қойылуы ықтимал. Осындай қағидаға негізделген модельдер <em>кездейсоқ графтардың экспоненциал модельдері</em> деп аталады. Оларға <a href="06-ergm.kk.html" class="quarto-xref"><span>6</span></a> тарауы арналған.</p>
+</section>
+</section>
+<section id="sec-random-r" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-random-r"><span class="header-section-number">5.6</span> R тілінде</h2>
+<p><code>sample_gnp()</code> және <code>sample_gnm()</code> функциялары <span class="math inline">\(G(N, p)\)</span> және <span class="math inline">\(G(N, L)\)</span> модельдері бойынша кездейсоқ желілер құрады:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">edge_density</span>(school)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>g1 <span class="ot">&lt;-</span> <span class="fu">sample_gnp</span>(<span class="at">n =</span> <span class="dv">34</span>, <span class="at">p =</span> p, <span class="at">directed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>g2 <span class="ot">&lt;-</span> <span class="fu">sample_gnm</span>(<span class="at">n =</span> <span class="dv">34</span>, <span class="at">m =</span> <span class="dv">113</span>, <span class="at">directed =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Белгілі бір сипаттаманың үлестірімін алу үшін желіні бірнеше рет генерациялайды. Одан кейін бақыланған желінің осы үлестірімдегі орнын анықтайды:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1312</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>trans_rnd <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">1000</span>, {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  g <span class="ot">&lt;-</span> <span class="fu">sample_gnp</span>(<span class="dv">34</span>, p, <span class="at">directed =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transitivity</span>(g, <span class="at">type =</span> <span class="st">"global"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(trans_rnd <span class="sc">&gt;=</span> <span class="fu">transitivity</span>(school, <span class="at">type =</span> <span class="st">"global"</span>))  <span class="co"># кем емес үлесі</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(trans_rnd)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="fu">transitivity</span>(school, <span class="at">type =</span> <span class="st">"global"</span>), <span class="at">col =</span> <span class="st">"red"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Дәрежелердің теориялық үлестірімдерін <code>dbinom()</code> және <code>dpois()</code> функциялары береді.</p>
+</section>
+<section id="sec-random-ex" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-random-ex"><span class="header-section-number">5.7</span> Сұрақтар мен жаттығулар</h2>
+<ol type="1">
+<li><span class="math inline">\(p = 0{,}01\)</span> болатын 1000 түйінді бағытталмаған кездейсоқ желіде орта есеппен қанша байланыс болады? Орташа дәреже қандай?</li>
+<li>Мектеп желісіндегі бақыланған байланыстар саны неге міндетті түрде <a href="#fig-ties-dist" class="quarto-xref"><span>5.2</span></a> суретіндегі үлестірімнің орта тұсына түседі? Осындай салыстыру арқылы қандай сипаттамаларды тексеруге болады, ал қайсысын тексеруге болмайды?</li>
+<li>Бағытталған кездейсоқ желінің өзара байланыстылығы неге шамамен <span class="math inline">\(p\)</span>-ға тең?</li>
+<li>Каратэ клубы желісінің кластерленуін тығыздығы бірдей кездейсоқ желілердің кластерленуімен салыстырыңыз.</li>
+<li>Университеттегі 10 000 студенттің әрқайсысы шамамен 50 адамды таниды. «Шағын әлем» қағидасына сүйене отырып, осы желідегі студенттер арасындағы орташа қашықтықты бағалаңыз.</li>
+</ol>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-barabasi2016" class="csl-entry" role="listitem">
+Barabási, Albert-László. 2016. <em>Network Science</em>. Cambridge University Press.
+</div>
+<div id="ref-erdos1959" class="csl-entry" role="listitem">
+Erdős, Paul and Alfréd Rényi. 1959. <span>“On Random Graphs <span>I</span>.”</span> <em>Publicationes Mathematicae Debrecen</em> 6: 290‑297.
+</div>
+<div id="ref-gilbert1959" class="csl-entry" role="listitem">
+Gilbert, Edgar N. 1959. <span>“Random Graphs.”</span> <em>Annals of Mathematical Statistics</em> 30 (4): 1141‑1144.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./04-ties-and-groups.kk.html" class="pagination-link" aria-label="Өзара байланыстылық, гомофилия, кластерлену">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Өзара байланыстылық, гомофилия, кластерлену</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./06-ergm.kk.html" class="pagination-link" aria-label="Кездейсоқ графтардың экспоненциалды модельдері">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Кездейсоқ графтардың экспоненциалды модельдері</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Әлеуметтік желілік талдауға кіріспе. Автор: Дархан Медеуов.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Бұл кітап <a href="https://quarto.org/">Quarto</a> көмегімен жасалған.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

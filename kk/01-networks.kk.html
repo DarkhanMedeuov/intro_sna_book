@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="kk" xml:lang="kk"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Желілер мен графтар: Әлеуметтік желілік талдауға кіріспе</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./02-graph-theory.kk.html" rel="next">
+<link href="./glossary.kk.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f2f553a25c8c443dad0d61a5c444ed52.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Нәтиже табылмады",
+    "search-matching-documents-text": "сәйкес құжаттар",
+    "search-copy-link-title": "Іздеу сілтемесін көшіру",
+    "search-hide-matches-text": "Қосымша сәйкестіктерді жасыру",
+    "search-more-match-text": "осы құжатта тағы бір сәйкестік",
+    "search-more-matches-text": "осы құжатта тағы сәйкестіктер",
+    "search-clear-button-title": "Тазарту",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Болдырмау",
+    "search-submit-button-title": "Іздеу",
+    "search-label": "Іздеу"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./01-networks.kk.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Желілер мен графтар</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Іздеу" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Әлеуметтік желілік талдауға кіріспе</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Іздеу"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Титул парағы</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Алғысөз</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Терминдер сөздігі</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-networks.kk.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Желілер мен графтар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-graph-theory.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Графтар теориясының негізгі ұғымдары</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-centrality.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Орталықтылық</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-ties-and-groups.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Өзара байланыстылық, гомофилия, кластерлену</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-random-graphs.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Кездейсоқ графтар</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-ergm.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Кездейсоқ графтардың экспоненциалды модельдері</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-semantic-networks.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Практикум: семантикалық желі</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.kk.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Әдебиеттер</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+<div class="quarto-sidebar-footer"><div class="sidebar-footer-item">
+<p>Серияның бірінші бөлімі: <a href="https://cssbook.elumiti.kz/" class="sidebar-series-link">«Статистикаға кіріспе және R тілінде бағдарламалау»</a></p>
+<p><a href="https://darkhanmedeuov.github.io/intro_sna_book/" class="sidebar-lang-link">Орыс тіліндегі нұсқасы</a></p>
+</div></div></nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Мазмұны</h2>
+   
+  <ul class="collapse">
+  <li><a href="#sec-social" id="toc-sec-social" class="nav-link active" data-scroll-target="#sec-social"><span class="header-section-number">1.1</span> Желіні әлеуметтік желіге айналдыратын не?</a></li>
+  <li><a href="#sec-graphs" id="toc-sec-graphs" class="nav-link" data-scroll-target="#sec-graphs"><span class="header-section-number">1.2</span> Айналамыздағы желілер және графтар теориясы</a></li>
+  <li><a href="#sec-records" id="toc-sec-records" class="nav-link" data-scroll-target="#sec-records"><span class="header-section-number">1.3</span> Желілерді жазу жолдары</a></li>
+  <li><a href="#sec-directed-weighted" id="toc-sec-directed-weighted" class="nav-link" data-scroll-target="#sec-directed-weighted"><span class="header-section-number">1.4</span> Бағытталған және салмақталған желілер</a></li>
+  <li><a href="#sec-bipartite" id="toc-sec-bipartite" class="nav-link" data-scroll-target="#sec-bipartite"><span class="header-section-number">1.5</span> Екі бөлікті желілер</a></li>
+  <li><a href="#sec-types" id="toc-sec-types" class="nav-link" data-scroll-target="#sec-types"><span class="header-section-number">1.6</span> Желілер түрлері</a></li>
+  <li><a href="#sec-networks-r" id="toc-sec-networks-r" class="nav-link" data-scroll-target="#sec-networks-r"><span class="header-section-number">1.7</span> В R</a></li>
+  <li><a href="#sec-networks-ex" id="toc-sec-networks-ex" class="nav-link" data-scroll-target="#sec-networks-ex"><span class="header-section-number">1.8</span> Сұрақтар мен жаттығулар</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-networks" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Желілер мен графтар</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Бұл тарауда кітаптың негізгі зерттеу нысаны қарастырылады. Әуелі әлеуметтік желі ұғымын күнделікті өмірден алынған мысалдар арқылы түсіндіріп, кейін оны графтар теориясы негізінде математикалық тұрғыдан сипаттаймыз. Сондай-ақ желілердің негізгі түрлерін қарастырамыз: бағытталған және бағытталмаған, бинарлық және салмақталған, біртекті және екітекті желілер. Бұл жіктеулер әлеуметтанулық зерттеулерде кездесетін желілердің құрылымы мен ерекшеліктерін сипаттауға мүмкіндік береді.</p>
+<section id="sec-social" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-social"><span class="header-section-number">1.1</span> Желіні әлеуметтік желіге айналдыратын не?</h2>
+<p>Бүгінде «әлеуметтік желі» дегенде Facebook, Instagram немесе ВКонтакте сияқты платформалар еске түседі. Бұл платформаларды әлеуметтік желі деп атауға не негіз болады? Ең алдымен, олардың адамдарға өзара араласуға мүмкіндік беретінін айтуға болады. Пайдаланушылар достарымен хабарласып, қарым-қатынасын жалғастырады, сондай-ақ ортақ таныстары арқылы жаңа адамдармен танысады. Құрылымдық тұрғыдан алғанда, мұндай платформа екі құрамдас бөліктен тұрады. Біріншісі, ол пайдаланушылардың жеке парақшалары. Екіншісі: сол парақшалардың арасындағы байланыстар. Мысалы, екі адамның достығы олардың парақшаларын байланыстыру арқылы көрсетіледі. Платформада миллиондаған пайдаланушы тіркелгенімен әр адамның олардың аз ғана бөлігімен байланысы болады. Демек, әлеуметтік желіні зерттегенде, оның құрамында қанша адам бар екені ғана емес, олардың кіммен және қалай байланысқаны маңызды. Желінің осы ерекшелігі оның байланыстар құрылымын сипаттайды.</p>
+<p>Бұл ұғым интернет пайда болғанға дейін көп уақыт бұрын қалыптасқан. Оны туыстық қатынастардың құрылымын зерттеген антропологтар ғылыми айналымға енгізді. Алғашында зерттеушілер қауымдастық мүшелерінен кімнің кімге туыс екенін сұрап, олардың арасындағы туыстық байланыстарды анықтаған. Кейін адамдарды туыстықтан бөлек көптеген қатынастар байланыстыратыны белгілі болды. Олардың қатарында достық, кеңес алу, өзара көмек және бірлесіп жұмыс істеу бар. Уақыт өте келе бұл ұғым антропологиядан әлеуметтану, саясаттану және экономика салаларына да енді.</p>
+<p>Шағын топтағы адамдардың өзара байланысын сурет арқылы көрсетуге болады. Әр адам шеңбермен, ал адамдар арасындағы байланыс сызықтармен көрсетіледі. <a href="#fig-toy" class="quarto-xref"><span>1.1</span></a> суретінде бес адамнан тұратын достар тобының мысалы берілген. Қайрат, Нұртас және Әсел бір-бірімен достасып, өзара тығыз байланысқан топ құрайды. Жанна тек Әселмен дос, ал Арман тек Жаннамен араласады. Ол үш достан құралған топтан ең алыс орналасқан.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-toy" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-toy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01-networks.kk_files/figure-html/fig-toy-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-toy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Сурет&nbsp;1.1: «Қайрат және Нұртас» желісі: бес адам және олардың арасындағы бес достық байланыс
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Анықтама">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Ескертпе</span>Анықтама
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><em>Әлеуметтік желі</em> бұл адамдар мен олардың арасындағы қарым-қатынастар жиынтығы..</p>
+</div>
+</div>
+<p>Адамдар арасындағы байланыстардың түрі әртүрлі болуы мүмкін: туыстық, достық, кеңес сұрау мен беру, хат алмасу немесе бірлесіп жұмыс істеу. Қандай байланысты зерттеу керектігі зерттеудің мақсаты мен қойылған сұраққа байланысты анықталады. Бір топ адамның өзінен достық қатынастарды, хат алмасуды немесе туыстық байланысты көрсететін әртүрлі желілер құруға болады.</p>
+</section>
+<section id="sec-graphs" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-graphs"><span class="header-section-number">1.2</span> Айналамыздағы желілер және графтар теориясы</h2>
+<p>Желілік құрылымдар адамдар арасындағы қарым-қатынастармен ғана шектелмейді. Мысалы, электрмен жабдықтау жүйесінде электр станциялары мен қалалар электр беру желілері арқылы байланысады. Компьютерлік желіде құрылғылар бір-бірімен сым арқылы жалғанады. Қаланың қоғамдық көлік жүйесін автобустар қатынайтын аялдамалар мен олардың арасындағы бағыттар арқылы сипаттауға болады. Кәсіпорындар да тауар жеткізу жөніндегі келісімдер арқылы өзара байланысады. Мұндай мысалдарды әрі қарай да жалғастыра беруге болады.</p>
+<p>Келтірілген мысалдардың бәріне ортақ бір ерекшелік бар: олардың құрамында белгілі бір нысандар және сол нысандарды өзара байланыстыратын қатынастар болады. Әрбір байланысты екі нысанның жұбы арқылы көрсетуге болады. Мысалы, «Қайрат, Нұртас», ал тікелей теміржол қатынасын «Астана, Павлодар» деп белгілеуге болады. Осы ортақ құрылым әртүрлі жүйелерді бірізді тәсілмен сипаттауға мүмкіндік береді. Соның арқасында мектеп оқушыларының достық қарым-қатынасын да, теміржол желісін де бірдей қағидаларға сүйеніп зерттей аламыз. Бұл әртүрлі жүйелерге тән ортақ заңдылықтарды анықтауға және олардың бір-бірінен қандай белгілері бойынша ерекшеленетінін түсінуге көмектеседі.</p>
+<p>Бұл ортақ сипаттау тәсілі <em>графтар теориясы</em> деп аталады. Граф дегеніміз нүктелер мен оларды өзара жалғайтын сызықтардан тұратын құрылым. Бұл кітапта желілерді сипаттауға қажетті графтар теориясының негізгі ұғымдары, шартты белгілері және бірнеше қарапайым тұжырымы ғана қарастырылады.</p>
+<section id="түйіндер-мен-байланыстар" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="түйіндер-мен-байланыстар"><span class="header-section-number">1.2.1</span> Түйіндер мен байланыстар</h3>
+<p>Желіні құрайтын нысандарды <em>түйіндер</em> (nodes) деп атаймыз. Графтар теориясында оларды шыңдар (vertices), ал әлеуметтануда көбіне <em>акторлар</em>(actors) деп атайды. «Актор» атауы желіге қатысатын нысанның белгілі бір әрекеттерді жүзеге асыра алатынын білдіреді. Түйін желілік талдауда классикалық статистикадағы бақылау бірлігі сияқты қызмет атқарады. Түйін ретінде нені қарастыратынымыз зерттеу мақсатына байланысты. Мысалы, адамдар арасындағы қарым-қатынасты зерттегенде, желінің түйіндері адамдар болады. Ал мемлекеттер арасындағы қатынастарды зерттегенде, әрбір мемлекет жеке түйін ретінде қарастырылады. Сол сияқты желінің түйіндері ұйымдар, қалалар немесе компьютерлер де болуы мүмкін.</p>
+<p>Екі түйіннің арасындағы қатынасты <em>байланыс</em> (tie) деп атаймыз. Ғылыми әдебиеттерде бұл ұғымды білдіру үшін қыр (edge), доға (arc), буын (link) терминдері де қолданылады.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Анықтама">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Ескертпе</span>Анықтама
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(G = (V, E)\)</span> <em>графы</em> <span class="math inline">\(V\)</span> түйіндерінің жиынтығымен және <span class="math inline">\(E\)</span> байланыстарының жиынтығымен анықталады. Әр байланыс <span class="math inline">\((i, j)\)</span> түйіндерінің жұбын білдіреді.</p>
+</div>
+</div>
+<p>Бұл белгілеулер ағылшын тіліндегі vertex (шың) және edge (қыр) сөздерінен алынған. «Қайрат пен Нұртас» желісі <span class="math inline">\(V = \{\text{Қайрат}, \text{Нұртас},
+\text{Әсел}, \text{Жанна}, \text{Арман}\}\)</span> бес түйіннен және бес байланыстан тұрады.</p>
+<p><span class="math inline">\(G = (V, E)\)</span> жазбасы граф <span class="math inline">\(G\)</span> екі бөліктен тұратынын білдіреді:<span class="math inline">\(V\)</span> түйіндер жиынынан және <span class="math inline">\(E\)</span> байланыстар жиынынан. Фигуралық жақшалар жиынның элементтерін көрсету үшін қолданылады. Мысалы, жоғарыда <span class="math inline">\(V\)</span> жиынындағы түйіндер осылай берілген. Ал <span class="math inline">\((i, j)\)</span> түріндегі дөңгелек жақшалар екі элементтен тұратын жұпты білдіреді. Бұл жазба <span class="math inline">\(i\)</span> және <span class="math inline">\(j\)</span> түйіндерінің арасында байланыс бар екенін көрсетеді.</p>
+<p>Байланыстарға сандық мән беруге болады. Ол үшін әрбір түйіндер жұбына белгілі бір мәнді сәйкестендіретін <span class="math inline">\(w\)</span> функциясын қолданамыз. Ең қарапайым жағдайда байланыс екі мәннің бірін қабылдайды: бар немесе жоқ. Мысалы, екі адам дос болуы да, болмауы да мүмкін. Мұндай байланыс бинарлық байланыс деп аталады және былай жазылады: <span class="math inline">\(w: V \times V \to \{0, 1\}\)</span>. Мұнда 1 байланыс бар екенін, ал 0 байланыс жоқ екенін білдіреді. Кейбір байланыстарды сандық көрсеткіштер арқылы сипаттауға болады. Мысалы, бір қызметкердің екінші қызметкерге бір ай ішінде қанша хат жібергенін бүтін теріс емес санмен көрсетуге болады: <span class="math inline">\(w: V \times V \to \mathbb{Z}_{\geq 0}\)</span>. Жалпы жағдайда байланысқа кез келген нақты санды сәйкестендіруге болады: <span class="math inline">\(w: V \times V \to \mathbb{R}\)</span>.</p>
+<p>Мұндай жазбалар солдан оңға қарай оқылады. <span class="math inline">\(w: V \times V \to \{0, 1\}\)</span> жазбасы <span class="math inline">\(w\)</span> функциясы екі түйінді қабылдап, олардың арасындағы байланыстың бар-жоғын 0 немесе 1 санымен көрсететінін білдіреді. <span class="math inline">\(\times\)</span> белгісі <span class="math inline">\(V\)</span> жиынындағы екі түйіннің жұбын білдіреді. Басқаша айтқанда, жұптың бірінші түйіні де, екінші түйіні де осы жиынға жатады. Оңға бағытталған көрсеткі функцияның қандай мәндер қабылдай алатынын көрсетеді. <span class="math inline">\(\mathbb{Z}_{\geq 0}\)</span> белгісі теріс емес бүтін сандарды, яғни 0, 1, 2, 3 және одан кейінгі бүтін сандарды білдіреді. Ал <span class="math inline">\(\mathbb{R}\)</span> белгісі бүтін және бөлшек сандарды қамтитын барлық нақты сандар жиынын білдіреді.</p>
+</section>
+<section id="sec-karate" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="sec-karate"><span class="header-section-number">1.2.2</span> Закаридің каратэ клубы</h3>
+<p>1970 жылдары америкалық антрополог Уэйн Закари университеттегі каратэ клубы мүшелерінің өзара қарым-қатынасын зерттеген <span class="citation" data-cites="zachary1977">(<a href="references.kk.html#ref-zachary1977" role="doc-biblioref">Zachary 1977</a>)</span>. Кейін бұл зерттеу желілік талдаудағы танымал мысалдардың біріне айналды. <a href="#fig-karate" class="quarto-xref"><span>1.2</span></a> суретінде каратэ үйірмесінің мүшелері 34, ал олардың арасындағы байланыстар 78 сызықтарымен бейнеленген. Зерттеу тарихына тоқталмас бұрын, желінің құрылымына мұқият назар аударған жөн.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-karate" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-karate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01-networks.kk_files/figure-html/fig-karate-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-karate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Сурет&nbsp;1.2: Закаридің каратэ клубының желісі. Түс клуб мүшесінің жанжалдан кейін қай тарапты қолдағанын көрсетеді
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Бірден көзге түсетін үш ерекшелік бар. Біріншіден, байланыстар желіде біркелкі таралмаған. Клубтың екі мүшесінің байланыстары тиісінше 16 және 17 болса, басқа көптеген мүшенің бір-екі ғана байланысы бар. Байланыстардың аз ғана түйіннің айналасына шоғырлануы <em>орталықтану</em> деп аталады. Екіншіден, желі екі топқа бөлінеді. Әр топтың ішіндегі байланыстар көп, ал топтар арасындағы байланыстар аз. Бұл жағдайда орталықтанудың екі орталығы бар. Үшіншіден, бірнеше адамның екі топта да байланыстары бар. Олар топтар арасындағы делдал рөлін атқарады.</p>
+<p>Мұндай көрініс әртүрлі жағдайларда қалыптасуы мүмкін. Мысалы, қызметкерлері өз басшысымен және өзара араласатын екі бөлімнен тұратын ұйымды алайық. Немесе әрқайсысының өз шәкірттері бар екі жаттықтырушысы бар клубты елестетейік. Алайда бұл клубта президент (Закаридің зерттеуінде ол Джон А. деп аталады) пен бас жаттықтырушы (Хай мырза) арасында жанжал туындаған. Соның салдарынан клуб екі топқа бөлінген. Әр мүше екі жақтың бірін таңдаған. Екі топтың бір-бірімен сирек араласуы мүшелердің қай тарапты таңдағанын аңғартады. Өйткені «қарсы» топтағылармен араласу өз жағына қолдау көрсетпеу, тіпті сатқындық жасау ретінде қабылдануы мүмкін еді.</p>
+<p>Деректерді көбіне бірнеше түрлі түсіндіруге болады. Бұл мысал бір маңызды жайтты көрсетеді: қауымдастық ішіндегі қарым-қатынастардың құрылымы онда жүріп жатқан әлеуметтік үдерістер туралы көп мәлімет береді. Кітаптың бүкіл мазмұны осы идеяға негізделген.</p>
+</section>
+<section id="sec-konigsberg" class="level3" data-number="1.2.3">
+<h3 data-number="1.2.3" class="anchored" data-anchor-id="sec-konigsberg"><span class="header-section-number">1.2.3</span> Кёнигсберг көпірлері</h3>
+<p>Математикалық теориялардың қай жерде және қашан қалыптасқанын анықтау оңай емес. Графтар теориясының шығу тарихы, алайда, нақты белгілі. Бір кездері Шығыс Пруссияның ірі сауда орталығы болған Кёнигсберг қаласын (қазіргі Калининград) Прегель өзені екі жағалауға және екі аралға бөліп тұрған. Қаланың осы бөліктерін жеті көпір жалғаған. Қала тұрғындарын бір сауал қызықтырған: әр көпірден бір рет қана өтіп, қаланы түгел аралап шығуға бола ма?</p>
+<p>1735 жылы Леонард Эйлер мұның мүмкін емес екенін математикалық жолмен дәлелдеді <span class="citation" data-cites="euler1741">(<a href="references.kk.html#ref-euler1741" role="doc-biblioref">Euler 1741</a>)</span>. Ол қаланың нақты көрінісіне қатысы жоқ жайттарды есепке алмады: жағалаулардың пішініне, көпірлердің ұзындығына, көшелердің орналасуына мән бермеді. Оның орнына құрлықтың әр бөлігін нүктемен, ал көпірлерді сызықтармен белгіледі (<a href="#fig-konigsberg" class="quarto-xref">сурет&nbsp;<span>1.3</span></a>). Осылайша қала картасын қарапайым сызбаға айналдыруға болады. Кейде сызбада екі нүктені бірнеше сызық байланыстырады. Мұндай граф мультиграф деп аталады.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-konigsberg" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-konigsberg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01-networks.kk_files/figure-html/fig-konigsberg-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:55.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-konigsberg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Сурет&nbsp;1.3: Кёнигсберг көпірлерінің граф түріндегі сызбасы. Мұндағы A және D түйіндері аралдарды, ал B және C түйіндері өзеннің екі жағалауын білдіреді. Жақша ішіндегі сандар көпірлердің санын көрсетеді
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Эйлердің дәлелі қарапайым. Саяхатшы құрлықтың бір бөлігіне келіп, сол жерден әрі қарай жүріп кетеді делік. Ол бір көпірмен келіп, екінші көпірмен шығады. Демек, әр келген сайын екі көпірден өтеді. Сондықтан маршрут басталатын және аяқталатын жерлерден басқа барлық құрлық бөлігіндегі көпір саны жұп болуы керек. Алайда Кёнигсбергтегі төрт бөліктің бәрінде көпір саны тақ: 5, 3, 3 және 3. Демек, барлық көпірден бір реттен ғана өтетін маршрут жоқ. Графтағы түйінге жалғанған байланыстардың саны шыңның дәрежесі деп аталады. Бұл ұғым <a href="02-graph-theory.kk.html" class="quarto-xref"><span>2</span></a> бөлімінде негізгі орын алады.</p>
+</section>
+</section>
+<section id="sec-records" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-records"><span class="header-section-number">1.3</span> Желілерді жазу жолдары</h2>
+<p>Шағын желіні сызба түрінде көрсетуге болады. Ал мыңдаған түйіні бар желіні сызу көп уақыт алады, оның үстіне мұндай сызбаны түсіну де қиын. Сондықтан желіні компьютер өңдей алатындай әрі басқа зерттеушілерге түсінікті болатындай етіп жазудың формалды тәсілі қажет. Мұндай тәсілдердің негізгі екі түрі бар.</p>
+<p>Біріншісі тәсіл <em>байланыстар тізімі</em> (edgelist) деп аталады. Бұл екі бағаннан тұратын кесте: әр жолда желідегі бір байланыс көрсетіледі (<a href="#tbl-edgelist" class="quarto-xref">кесте&nbsp;<span>1.1</span></a>). Бағытталмаған желіде жолдағы түйіндердің орналасу реті маңызды емес. Мысалы, «Қайрат, Нұртас» деген жазба «Нұртас, Қайрат» дегенмен бірдей мағына береді. Байланыстар тізімі ықшам әрі оны сақтау мен басқаға жіберу оңай. Желілерді талдауға арналған бағдарламалардың көпшілігі осы форматтағы деректерді оқи алады.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-edgelist" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-edgelist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Кесте&nbsp;1.1: «Қайрат пен Нұртас» желісінің байланыстар тізімі
+</figcaption>
+<div aria-describedby="tbl-edgelist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">from</th>
+<th style="text-align: left;">to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Қайрат</td>
+<td style="text-align: left;">Нұртас</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Қайрат</td>
+<td style="text-align: left;">Әсел</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Нұртас</td>
+<td style="text-align: left;">Әсел</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Әсел</td>
+<td style="text-align: left;">Жанна</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Жанна</td>
+<td style="text-align: left;">Арман</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Екінші тәсіл <em>іргелестік матрицасы</em> (adjacency matrix) деп аталады. Егер желіде <span class="math inline">\(N\)</span> түйін болса бұл <span class="math inline">\(N\)</span> жолмен <span class="math inline">\(N\)</span> бағаннан тұратын шаршы кесте. Әр жол мен баған желінің бір түйініне сәйкес келеді. <span class="math inline">\(a_{ij}\)</span> матрицаның <span class="math inline">\(i\)</span> жолы мен <span class="math inline">\(j\)</span> бағаны қиылысқан ұяшықта орналасады:</p>
+<p><span id="eq-adjacency"><span class="math display">\[
+a_{ij} =
+\begin{cases}
+1, &amp; \text{егер } i \text{ және } j \text{ түйіндері арасында байланыс бар болса},\\
+0, &amp; \text{егер байланыс жоқ болса}.
+\end{cases}
+\tag{1.1}\]</span></span></p>
+<p>Формуладағы жақша элементтің қандай мән қабылдайтынын көрсетеді. Егер <span class="math inline">\(i\)</span> мен <span class="math inline">\(j\)</span> түйіндері өзара байланысқан болса, <span class="math inline">\(a_{ij}\)</span> мәні 1-ге тең, ал байланыс болмаса, 0-ге тең болады. Индекстер элементтің кестедегі орнын көрсетеді: біріншісі жолдың, екіншісі бағанның нөмірін білдіреді. Мысалы, <span class="math inline">\(a_{13}\)</span> бірінші жол мен үшінші бағанның қиылысында орналасқан. Түйіндер Қайрат, Нұртас, Әсел, Жанна, Арман ретімен берілсе, <span class="math inline">\(a_{13} = 1\)</span>, өйткені Қайрат пен Әсел дос. Ал <span class="math inline">\(a_{15} = 0\)</span>, себебі Қайрат пен Арманның арасында байланыс жоқ.</p>
+<div class="cell" data-layout-align="center">
+<div id="tbl-adjacency" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-adjacency-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Кесте&nbsp;1.2: «Қайрат пен Нұртас» желісінің іргелестік матрицасы
+</figcaption>
+<div aria-describedby="tbl-adjacency-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Қайрат</th>
+<th style="text-align: center;">Нұртас</th>
+<th style="text-align: center;">Әсел</th>
+<th style="text-align: center;">Жанна</th>
+<th style="text-align: center;">Арман</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Қайрат</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Нұртас</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Әсел</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Жанна</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Арман</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-adjacency" class="quarto-xref"><span>1.2</span></a> кестесіндегі матрицада байланыстар тізіміндегі ақпарат толық қамтылған. Матрицаның негізгі диагоналіндегі барлық мән нөлге тең, өйткені бұл жерде түйіннің өзімен байланысы, яғни ілмек қарастырылмайды. Матрицаның бір артықшылығы бар: оны сызықтық алгебра әдістерін қолдана отырып есептеуге болады. <a href="02-graph-theory.kk.html" class="quarto-xref"><span>2</span></a> бөлімінде осы әдістердің көмегімен әр түйінге қанша байланыс жалғанғанын есептеуді қарастырамыз.</p>
+</section>
+<section id="sec-directed-weighted" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-directed-weighted"><span class="header-section-number">1.4</span> Бағытталған және салмақталған желілер</h2>
+<section id="бағытталған-желілер" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="бағытталған-желілер"><span class="header-section-number">1.4.1</span> Бағытталған желілер</h3>
+<p>Кейбір қарым-қатынастар екі жаққа да ортақ болады. Мысалы, Қайрат Нұртаспен бірге жұмыс істесе, Нұртас та Қайратпен бірге жұмыс істейді. Әсел Жаннаның туысы болса, Жанна да Әселдің туысы. Ал кейбір байланыстар бір бағытта ғана болады. Мысалы, хатты бір адам жібереді, екінші адам алады. Достық та өзара сезімге негізделетіндей көрінеді. Бірақ мектеп оқушылары арасында жүргізілген сауалнамаларда балалардың бір-бірін дос санауы үнемі бірдей бола бермейді. Мысалы, Әсел Қайратты досым деп есептеуі мүмкін, ал Қайрат оны досы деп санамауы мүмкін.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Анықтама">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Ескертпе</span>Анықтама
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Байланыстардың бағыты көрсетілмейтін желі <em>бағытталмаған</em> (undirected) деп аталады. Ал <span class="math inline">\(i\)</span> түйінінен <span class="math inline">\(j\)</span> түйініне бағытталған байланыс <span class="math inline">\(j\)</span> түйінінен <span class="math inline">\(i\)</span> түйініне қарай байланыс бар дегенді білдірмесе, мұндай желі <em>бағытталған</em> желі (directed) немесе орграф (digraph) деп аталады.</p>
+</div>
+</div>
+<p>Сызбаларда байланыстың бағыты көрсеткі арқылы белгіленеді. <a href="#fig-directed" class="quarto-xref"><span>1.4</span></a> суретінің сол жағында каратэ клубының бағытталмаған желісі көрсетілген. Оң жағында Ұлыбритания университеті оқытушыларының достық желісі берілген. Бұл желіде 81 адам және достықты білдіретін 817 бағытталған байланыс бар.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-directed" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-directed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01-networks.kk_files/figure-html/fig-directed-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-directed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Сурет&nbsp;1.4: Бағытталмаған желі (карате-клуб, сол жақта) мен бағытталған желі (Ұлыбритания университеті оқытушылары, оң жақта)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Түйіндердің өзара байланысын көрсететін матрицада бұл айырмашылық былай көрінеді. Бағытталмаған желінің матрицасы негізгі диагональға қатысты симметриялы болады:</p>
+<p><span class="math display">\[
+a_{ij} = a_{ji} \quad \text{барлық } i, j \text{ үшін}.
+\]</span></p>
+<p>Формула индекстердің орнын ауыстырғанда матрицаның мәні өзгермейтінін білдіреді. Яғни <span class="math inline">\(i\)</span> -жол мен <span class="math inline">\(j\)</span>-бағанның қиылысындағы элемент <span class="math inline">\(j\)</span>-жол мен <span class="math inline">\(i\)</span>-бағанның қиылысындағы элементке тең. «Барлық <span class="math inline">\(i, j\)</span> үшін» дегеніміз, бұл теңдік түйіндердің кез келген жұбы үшін орындалады деген сөз. Мұны матрицадан да көруге болады: сол жақ жоғарғы бұрыштан оң жақ төменгі бұрышқа қарай өтетін негізгі диагональға қатысты айнадағыдай симметриялы болады.</p>
+<p>Бағытталған желіде <span class="math inline">\(a_{ij} = 1\)</span> болса, бұл <span class="math inline">\(i\)</span> түйінінен <span class="math inline">\(j\)</span> түйініне қарай байланыс бар екенін білдіреді. Демек, матрицаның жолы байланысты жіберушіні, ал бағаны қабылдаушыны көрсетеді. Мұндай жағдайда <span class="math inline">\(a_{ij} = 1\)</span> болуы <span class="math inline">\(a_{ji} = 1\)</span> дегенді білдірмейді. Мысалы, Қайрат Нұртасқа хат жазса, бұл Нұртас та Қайратқа хат жазады деген сөз емес.</p>
+</section>
+<section id="салмақталған-желілер" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="салмақталған-желілер"><span class="header-section-number">1.4.2</span> Салмақталған желілер</h3>
+<p>Осы уақытқа дейін байланыстың бар-жоғын ғана қарастырдық: <span class="math inline">\(a_{ij} \in \{0, 1\}\)</span>. Алайда байланыстардың қарқындылығы да әртүрлі болуы мүмкін. Мысалы, ұялы байланыс операторының деректерінде екі абоненттің бір ай ішінде қанша минут сөйлескені көрсетілуі мүмкін. Ал хат алмасу кезінде олардың бір-біріне жіберген хаттарының саны есепке алынады. Байланыстың осындай сандық сипаттамасы байланыс <em>салмағы</em> деп аталады және <span class="math inline">\(w_{ij}\)</span> арқылы белгіленеді. Салмақталған желінің іргелестік матрицасында бірліктердің орнына байланыс салмақтары жазылады:</p>
+<p><span class="math display">\[
+a_{ij} = w_{ij}.
+\]</span></p>
+<p>Бұл формула бойынша <span class="math inline">\(i\)</span> жол мен <span class="math inline">\(j\)</span> баған қиылысқан ұяшықта енді <span class="math inline">\(i\)</span> және <span class="math inline">\(j\)</span> түйіндерін жалғайтын байланыстың салмағы көрсетіледі. Салмақ нөлге тең болса, олардың арасында байланыс жоқ деген сөз. Мысалы, Қайрат бір ай ішінде Нұртасқа 12 хат жіберді делік. Егер Қайрат бірінші жолға, ал Нұртас екінші бағанға сәйкес келсе, онда <span class="math inline">\(a_{12} = w_{12} = 12\)</span> болады.</p>
+<p>Көптеген желілердегі байланыстардың күші әртүрлі болады. Бірақ олардың күшін нақты өлшеу әрдайым мүмкін емес. Мұндай жағдайда салмақталған желіні қарапайым екі мәнді желіге айналдырады: байланыс салмағы белгіленген межеден жоғары болса, байланыс бар деп есептеледі, ал төмен болса, есепке алынбайды. Шекті мәнді зерттеуші таңдайды және бұл таңдаудың себебін негіздеуі керек.</p>
+<p>Закари клуб мүшелері арасындағы байланыстың бар-жоғын ғана тіркеген жоқ. Ол әр жұптың қанша түрлі жағдайда араласқанын да есепке алған. Мысалы, университеттегі сабақтарда, жарыстарда және студенттер барында болған кездесулерді тіркеген. Сондықтан каратэ клубының бастапқы желісі салмақталған желі болды (<a href="#fig-weighted" class="quarto-xref">сурет&nbsp;<span>1.5</span></a>). <a href="#tbl-karate-weights" class="quarto-xref"><span>1.3</span></a> кестесінде осы желінің матрицасынан үзінді берілген. Хай мырза 2-актормен төрт жағдайда, ал 3-актормен бес жағдайда араласқан. Ал 2- және 3-акторлар алты жағдайда бір-бірімен кездескен.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-weighted" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-weighted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01-networks.kk_files/figure-html/fig-weighted-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-weighted-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Сурет&nbsp;1.5: Каратэ клубының салмақталған желісі. Сызықтың қалыңдығы байланыс салмағына сәйкес өзгереді
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div id="tbl-karate-weights" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-layout-align="center">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-karate-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Кесте&nbsp;1.3: Каратэ клубының салмақталған іргелестік матрицасының үзіндісі: клубтың алғашқы бес мүшесі
+</figcaption>
+<div aria-describedby="tbl-karate-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">Хай мырза</th>
+<th style="text-align: center;">Актор 2</th>
+<th style="text-align: center;">Актор 3</th>
+<th style="text-align: center;">Актор 4</th>
+<th style="text-align: center;">Актор 5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Хай мырза</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Актор 2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Актор 3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Актор 4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Актор 5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-bipartite" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-bipartite"><span class="header-section-number">1.5</span> Екі бөлікті желілер</h2>
+<p>Осыған дейінгі мысалдардың бәрінде желі түйіндері бір типтегі нысандардан тұрды: адамдар, компьютерлер немесе қалалар. Ал кейде байланыстар әртүрлі типтегі нысандарды біріктіреді. Мысалы, талапкерлер университеттерге оқуға түсу үшін құжат тапсырады. Әртүрлі отбасынан шыққан балалар әртүрлі мектептерде оқиды. Үй тұрғындары дүкендерге барады. Актерлер фильмдерге түседі.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Анықтама">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Ескертпе</span>Анықтама
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Желінің түйіндерін бір-бірімен қиылыспайтын <span class="math inline">\(U\)</span> және <span class="math inline">\(V\)</span> деген екі топқа бөліп, әр байланыстың бір топтағы түйінді екінші топтағы түйінмен жалғайтынын көрсетуге болса, мұндай желі <em>екі бөлікті</em> желі (bipartite) деп аталады. Бір топтың ішіндегі түйіндер өзара байланыспайды.</p>
+</div>
+</div>
+<p>Егер <span class="math inline">\(U\)</span> жиынындағы түйіндерді бір түспен, ал <span class="math inline">\(V\)</span> жиынындағы түйіндерді басқа түспен белгілесек, әр байланыс әртүрлі түспен белгіленген екі түйінді жалғайды. Екі бөлікті желілерде байланыстың бағыты, әдетте, маңызды емес. Мысалы, адамдар фитнес-клубтарға барады, бірақ фитнес-клубтар адамдарға бармайды.</p>
+<p>Кез келген екі бөлікті желіден екі кәдімгі желі құруға болады. Олар <em>проекциялар</em> деп аталады. <span class="math inline">\(U\)</span> жиынындағы екі түйін <span class="math inline">\(V\)</span> жиынындағы кемінде бір ортақ түйінмен байланысса, <span class="math inline">\(U\)</span>-ға түсірілген проекцияда олар өзара байланысады. <span class="math inline">\(V\)</span>-ға түсірілген проекция да осы қағидамен құрылады. <a href="#fig-bipartite" class="quarto-xref"><span>1.6</span></a> суретінің ортасында екі бөлікті желі берілген. 1, 2 және 3 түйіндерінің A түйінімен ортақ байланысы бар. Сондықтан <span class="math inline">\(U\)</span>-ға түсірілген проекцияда олар үшбұрыш құрайды. Ал 5-түйін B, C және D түйіндерімен байланысқан. Демек, <span class="math inline">\(V\)</span>-ға түсірілген проекцияда бұл үш түйін өзара байланысады.</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div id="fig-bipartite" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bipartite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01-networks.kk_files/figure-html/fig-bipartite-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bipartite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Сурет&nbsp;1.6: Екі бөлікті желі (ортасында) және оның екі проекциясы: U жиынына түсірілген проекция (сол жақта) және V жиынына түсірілген проекция (оң жақта)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Екі бөлікті желінің кеңінен танымал мысалы ретінде актерлер мен олар қатысқан фильмдер арасындағы байланысты айтуға болады. Актерлер арасындағы байланысты қарастырсақ, Роберт Де Ниро мен Аль Пачино бір желіге кіреді, өйткені екеуі де «Схватка» фильмінде ойнаған. Ал фильмдер арасындағы байланысты қарастырғанда, «Лицо со шрамом» мен «Запах женщины» бір-бірімен байланысады, себебі екі фильмде де Аль Пачино басты рөлдердің бірін сомдаған.</p>
+<p>Проекция кезінде бастапқы желідегі кейбір ақпарат жоғалады. Мысалы, <a href="#fig-bipartite" class="quarto-xref"><span>1.6</span></a> суретіндегі <span class="math inline">\(U\)</span> жиынының проекциясынан екі түйіннің <span class="math inline">\(V\)</span> жиынындағы қай түйін арқылы байланысқанын анықтау мүмкін емес. Сондай-ақ олардың <span class="math inline">\(V\)</span> жиынында қанша ортақ түйіні бар екені де көрінбейді. Сондықтан проекцияны кейде салмақталған желі түрінде көрсетеді. Мұндай жағдайда екі түйін арасындағы байланыстың салмағы олардың ортақ түйіндерінің санына тең болады.</p>
+</section>
+<section id="sec-types" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="sec-types"><span class="header-section-number">1.6</span> Желілер түрлері</h2>
+<p>Желілерді үш белгісіне қарай ажыратуға болады. Байланыстың бағыты бойынша желі бағытталған немесе бағытталмаған болады. Байланыс туралы мәліметтің берілуі: байланыс бинарлық немесе салмақталған болуы мүмкін. Түйіндердің түрі: желідегі барлық түйін бір типке жатса, ол бір бөлікті желі (unipartite), ал түйіндер екі түрлі типке жатса, екі бөлікті желі (bipartite) деп аталады. Бұл үш белгі бір-біріне тәуелсіз. Мысалы, дәйексөздер желісі бағытталған әрі бинарлық болады: бір мақала екінші мақаладан дәйексөз келтіруі де, келтірмеуі де мүмкін. Ал бірлескен авторлық желі бағытталмаған және бинарлық болады.</p>
+<p><a href="#tbl-types" class="quarto-xref"><span>1.4</span></a> кестесінде үш мысал қарастырылған. Үй тапсырмасын орындауға көмектесуді де сандық тұрғыдан бағалауға болады. Мысалы, бір адамның екіншісіне қанша рет көмектескенін есептесек, желі салмақталған болады. Демек, желінің қай түрге жататыны адамдар арасындағы байланыстың қалай өлшенетініне байланысты.</p>
+<div id="tbl-types" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Кесте&nbsp;1.4: Үш желінің жіктелуі
+</figcaption>
+<div aria-describedby="tbl-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Желі</th>
+<th>Бағыты</th>
+<th>Байланыстар</th>
+<th>Түйіндер түрлері</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ұйым қызметкерлері арасындағы хат алмасу</td>
+<td>бағытталған</td>
+<td>салмақталған (хаттар саны)</td>
+<td>бір бөлікті</td>
+</tr>
+<tr class="even">
+<td>Сыныпта үй тапсырмасын орындауға көмектесу (сауалнамадағы «Саған кім көмектеседі?» деген сұрақ)</td>
+<td>бағытталған</td>
+<td>бинарлық</td>
+<td>бір бөлікті</td>
+</tr>
+<tr class="odd">
+<td>Аудан тұрғындарының бір ай ішінде фитнес-орталықтарға баруы</td>
+<td>мәні жоқ</td>
+<td>салмақталған (барған саны)</td>
+<td>екі бөлікті</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Кез келген желіні сипаттауды екі сұрақтан бастаған жөн: Желіде қандай нысандар түйін ретінде қарастырылады? Олардың арасындағы байланыс нені білдіреді? Бұл сұрақтардың жауабы алғашында көрінгендей қарапайым бола бермейді. Мысалы, автомобильдердің автосервистерге баруын қарастырайық. Мұндай жағдайда бір бөлікті емес, екі бөлікті желі құрылады, өйткені автомобильдер мен автосервистер екі түрлі нысан.</p>
+</section>
+<section id="sec-networks-r" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="sec-networks-r"><span class="header-section-number">1.7</span> В R</h2>
+<p>Кітапта <strong>igraph</strong> пакеті қолданылады. «Қайрат пен Нұртас» сжелісі байланыстар тізімі негізінде <code>graph_from_data_frame()</code> функциясы арқылы құрылады:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(igraph)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>edges <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">from =</span> <span class="fu">c</span>(<span class="st">"Қайрат"</span>, <span class="st">"Қайрат"</span>, <span class="st">"Нұртас"</span>, <span class="st">"Әсел"</span>, <span class="st">"Жанна"</span>),</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">to   =</span> <span class="fu">c</span>(<span class="st">"Нұртас"</span>, <span class="st">"Әсел"</span>,  <span class="st">"Әсел"</span>,  <span class="st">"Жанна"</span>, <span class="st">"Арман"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">graph_from_data_frame</span>(edges, <span class="at">directed =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>g</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>IGRAPH 8718915 UN-- 5 5 -- 
++ attr: name (v/c)
++ edges from 8718915 (vertex names):
+[1] Қайрат--Нұртас Қайрат--Әсел   Нұртас--Әсел   Әсел  --Жанна  Жанна --Арман </code></pre>
+</div>
+</div>
+<p>Шығыс мәліметтерінің бірінші жолында желінің негізгі сипаттары төрт таңбамен белгіленеді. <code>U</code> желінің бағытталмағанын, ал <code>D</code> бағытталғанын көрсетеді. <code>N</code> түйіндердің атаулары бар екенін білдіреді. Егер үшінші орында <code>W</code> тұрса, желі салмақталған болып саналады. Бұдан кейін желідегі түйіндер мен байланыстардың саны көрсетіледі. <code>attr</code> жолында желі элементтерінің атрибуттары беріледі. Қиғаш сызықтың алдындағы әріп атрибуттың қай элементке қатысты екенін көрсетеді (<code>g</code> тұтас желіге, <code>v</code> түйіндерге, <code>e</code> байланыстарға). Қиғаш сызықтан кейінгі әріп атрибуттың дерек түрін білдіреді (<code>c</code> мәтінге, <code>n</code> санға).</p>
+<p>Іргелестік матрицасы және желіні одан қайта құру:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">as_adjacency_matrix</span>(g, <span class="at">sparse =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>g2 <span class="ot">&lt;-</span> <span class="fu">graph_from_adjacency_matrix</span>(m, <span class="at">mode =</span> <span class="st">"undirected"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Дайын желіні RDS форматында сақтаған ыңғайлы. <code>readRDS()</code> функциясы файлдан желіні оқып, оны igraph нысаны ретінде қайтарады. Бұл тарауда қолданылатын оқу желілері <strong>igraphdata</strong> пакетінде берілген. Желіні жазықтықта орналастыру алгоритмдері кездейсоқ сандарды пайдаланады. Сондықтан бағдарламаны әр іске қосқанда сызбаның өзгермеуі үшін түйіндердің орналасуын бір рет есептеп, сақтап қойған дұрыс. Бұл әсіресе бір желінің екі уақыт кезеңіндегі күйін салыстырғанда пайдалы:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(<span class="st">"karate"</span>, <span class="at">package =</span> <span class="st">"igraphdata"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>lay <span class="ot">&lt;-</span> <span class="fu">layout_with_fr</span>(karate)   <span class="co"># түйіндердің координаттары, матрица N x 2</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(karate, <span class="at">layout =</span> lay, <span class="at">edge.width =</span> <span class="fu">E</span>(karate)<span class="sc">$</span>weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>V()</code> және <code>E()</code> функциялары желінің түйіндері мен байланыстарына қол жеткізуге мүмкіндік береді. Мысалы, <code>E(karate)$weight</code> байланыстардың салмақтарын қайтарады. Екі бөлікті желінің проекцияларын <code>bipartite_projection()</code>функциясы құрады. Түйіннің қай топқа жататыны <code>type</code>логикалық атрибуты арқылы белгіленеді:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">graph_from_literal</span>(<span class="dv">1</span><span class="sc">-</span>A, <span class="dv">2</span><span class="sc">-</span>A, <span class="dv">3</span><span class="sc">-</span>A, <span class="dv">2</span><span class="sc">-</span>B, <span class="dv">5</span><span class="sc">-</span>B, <span class="dv">4</span><span class="sc">-</span>C, <span class="dv">5</span><span class="sc">-</span>C, <span class="dv">5</span><span class="sc">-</span>D, <span class="dv">6</span><span class="sc">-</span>D, <span class="dv">7</span><span class="sc">-</span>D)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">V</span>(b)<span class="sc">$</span>type <span class="ot">&lt;-</span> <span class="fu">V</span>(b)<span class="sc">$</span>name <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>, <span class="st">"D"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">bipartite_projection</span>(b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>as_data_frame()</code> функциясы, igraph пен tidyverse пакеттерінде бар. R бірдей атауы бар функциялардың ішінен ең соңғы жүктелген пакеттегі функцияны қолданады. Қателесіп кетпеу үшін функцияны қай пакеттен алу керегін нақты көрсеткен дұрыс. Мысалы: <code>igraph::as_data_frame()</code>.</p>
+</section>
+<section id="sec-networks-ex" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="sec-networks-ex"><span class="header-section-number">1.8</span> Сұрақтар мен жаттығулар</h2>
+<ol type="1">
+<li>Желінің үш белгісін біріктіріп, сегіз түрлі желі құрастырыңыз: бинарлық немесе салмақталған, бағытталған немесе бағытталмаған, бір бөлікті немесе екі бөлікті. Әр желі үшін түйіндер нені білдіретінін және олардың арасындағы байланыс қалай анықталатынын көрсетіңіз.</li>
+<li>Желілердің түрін анықтаңыз: абоненттер арасындағы қоңырауларды олардың ұзақтығын ескере отырып көрсету; компаниялар арасындағы банктік аударымдар; ғылыми мақалалардың бірлескен авторлығы; метро желісінің сызбасы.</li>
+<li><a href="#fig-bipartite" class="quarto-xref"><span>1.6</span></a> суретінде берілген екі бөлікті желінің байланыстар тізімін жазыңыз. Содан кейін жолдары <span class="math inline">\(U\)</span> жиынының түйіндеріне, ал бағандары <span class="math inline">\(V\)</span> жиынының түйіндеріне сәйкес келетін кесте құрыңыз. Бұл кестенің іргелестік матрицасынан айырмашылығы неде?</li>
+<li>Кёнигсберг тұрғындары сегізінші көпірді салуды ұйғарды. Әр көпірден бір рет қана өтіп, барлық көпірді аралап шығуға болатын маршрут құру үшін жаңа көпірді құрлықтың қай бөліктерінің арасына салу керек? Мұндай маршрут қай жерден басталып, қай жерде аяқталуы тиіс?</li>
+<li>Каратэ клубының екі топқа бөлінуіне қатысты нақты тарихи жағдайдан өзгеше екі болжам ұсыныңыз. Осы болжамдардың қайсысы шындыққа жақын екенін анықтау үшін қандай деректер қажет?</li>
+</ol>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-euler1741" class="csl-entry" role="listitem">
+Euler, Leonhard. 1741. <span>“Solutio Problematis Ad Geometriam Situs Pertinentis.”</span> <em>Commentarii Academiae Scientiarum Petropolitanae</em> 8: 128‑140.
+</div>
+<div id="ref-zachary1977" class="csl-entry" role="listitem">
+Zachary, Wayne W. 1977. <span>“An Information Flow Model for Conflict and Fission in Small Groups.”</span> <em>Journal of Anthropological Research</em> 33 (4): 452‑473.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./glossary.kk.html" class="pagination-link" aria-label="Терминдер сөздігі">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Терминдер сөздігі</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./02-graph-theory.kk.html" class="pagination-link" aria-label="Графтар теориясының негізгі ұғымдары">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Графтар теориясының негізгі ұғымдары</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Әлеуметтік желілік талдауға кіріспе. Автор: Дархан Медеуов.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Бұл кітап <a href="https://quarto.org/">Quarto</a> көмегімен жасалған.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
